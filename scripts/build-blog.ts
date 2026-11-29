@@ -48,6 +48,11 @@ function parseFrontmatter(markdown: string): { metadata: BlogMetadata; content: 
 const postsDir = path.join(process.cwd(), 'blog');
 const outputDir = path.join(process.cwd(), 'src', 'generated'); // Output to src/generated
 const outputFile = path.join(outputDir, 'blog-data.ts');
+const rssFile = path.join(process.cwd(), 'public', 'blog', 'rss.xml'); // Vite copies public/ into dist/
+
+// RSS feed settings
+const SITE_URL = 'https://note35.github.io/about';
+const RSS_MAX_ITEMS = 20;
 
 console.log('🚀 Starting post conversion script...');
 
@@ -57,6 +62,51 @@ function calculateReadTime(content) {
   const wordCount = content.split(/\s+/).length;
   const minutes = Math.ceil(wordCount / wordsPerMinute);
   return `${minutes} min read`;
+}
+
+// Escape special characters for XML.
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Build an RSS 2.0 feed of the latest posts. Expects posts sorted newest first.
+function buildRss(posts: BlogMetadata[]): string {
+  const items = posts.slice(0, RSS_MAX_ITEMS).map((post) => {
+    const url = escapeXml(`${SITE_URL}/blog/${post.slug}`);
+    const categories = (post.tags ?? [])
+      .map((tag) => `\n      <category>${escapeXml(tag)}</category>`)
+      .join('');
+    return `
+    <item>
+      <title>${escapeXml(post.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <description>${escapeXml(post.excerpt)}</description>${categories}
+    </item>`;
+  });
+
+  // Use the newest post's date instead of the build time, so the feed only
+  // changes when the posts change.
+  const lastBuildDate = new Date(posts[0]?.date ?? 0).toUTCString();
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kir Chou's Blog</title>
+    <link>${SITE_URL}/blog</link>
+    <description>Thoughts, tutorials, and insights about Python, software engineering, and technology.</description>
+    <language>en</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+    <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml" />${items.join('')}
+  </channel>
+</rss>
+`;
 }
 
 // Ensure the output directory exists
@@ -111,6 +161,12 @@ export const allPosts: BlogPost[] = ${JSON.stringify(allPosts, null, 2)};
   fs.writeFileSync(outputFile, fileContent);
 
   console.log(`✅ Successfully converted ${allPosts.length} posts to ${outputFile}`);
+
+  // Write the RSS feed
+  fs.mkdirSync(path.dirname(rssFile), { recursive: true });
+  fs.writeFileSync(rssFile, buildRss(allPosts));
+
+  console.log(`✅ Generated RSS feed with ${Math.min(allPosts.length, RSS_MAX_ITEMS)} posts at ${rssFile}`);
 
 } catch (error) {
   console.error('❌ Error during post conversion:', error);

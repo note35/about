@@ -111,3 +111,6 @@ dist
 
 # Generated js/ts files
 src/generated/*
+
+# Generated RSS feed (scripts/build-blog.ts)
+public/blog/rss.xml

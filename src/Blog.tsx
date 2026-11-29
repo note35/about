@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { format } from 'date-fns'
-import { ArrowLeft, Calendar, Tag, User } from 'lucide-react'
+import { ArrowLeft, Calendar, Rss, Tag, User } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -176,6 +176,13 @@ export function Blog() {
         <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
           Thoughts, tutorials, and insights about Python, software engineering, and technology.
         </p>
+        <a
+          href={`${import.meta.env.BASE_URL}blog/rss.xml`}
+          className="inline-flex items-center gap-1 mt-3 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 transition-colors"
+        >
+          <Rss size={16} />
+          RSS
+        </a>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 px-4">
