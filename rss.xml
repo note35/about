@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kir Chou's Blog</title>
+    <link>https://note35.github.io/about/blog</link>
+    <description>Thoughts, tutorials, and insights about Python, software engineering, and technology.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 02 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://note35.github.io/about/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI Can Write the Code, But Can It Earn Trust? Contributing to Linux, Kubernetes, and CPython with Agentic Coding</title>
+      <link>https://note35.github.io/about/blog/20260802-ai-slop-and-trust</link>
+      <guid isPermaLink="true">https://note35.github.io/about/blog/20260802-ai-slop-and-trust</guid>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <description>I shipped patches to Linux, Kubernetes, and CPython with AI. Trust was the hard part.</description>
+      <category>ai</category>
+      <category>takeaways</category>
+    </item>
+    <item>
+      <title>AI Goes to Work: Blind PR to Airflow</title>
+      <link>https://note35.github.io/about/blog/20251104-open-source-vibe-coding</link>
+      <guid isPermaLink="true">https://note35.github.io/about/blog/20251104-open-source-vibe-coding</guid>
+      <pubDate>Tue, 04 Nov 2025 00:00:00 GMT</pubDate>
+      <description>Can AI submit a blind PR? An experiment in &quot;vibe coding&quot; with Apache Airflow at PyCon JP 2025.</description>
+      <category>ai</category>
+      <category>sprint</category>
+    </item>
+    <item>
+      <title>I Moderated My First Panel Discussion – Behind the Scenes at PyCon TW 2025</title>
+      <link>https://note35.github.io/about/blog/20250924-pycontw-panel-discussion</link>
+      <guid isPermaLink="true">https://note35.github.io/about/blog/20250924-pycontw-panel-discussion</guid>
+      <pubDate>Wed, 24 Sep 2025 00:00:00 GMT</pubDate>
+      <description>60 minutes on stage. 12 months of planning. Discover the strategy, research, and logistics behind my first time moderating a main stage panel at PyCon TW 2025.</description>
+      <category>ai</category>
+      <category>pycon</category>
+    </item>
+    <item>
+      <title>I Let Cursor Rebuild My Website</title>
+      <link>https://note35.github.io/about/blog/20250821-website-revamp</link>
+      <guid isPermaLink="true">https://note35.github.io/about/blog/20250821-website-revamp</guid>
+      <pubDate>Thu, 21 Aug 2025 00:00:00 GMT</pubDate>
+      <description>I used Cursor + Gemini to rebuild my website in 6 hours. We&apos;ll dive into what AI gets right and wrong. And explore what this powerful new paradigm means for the future of software engineers.</description>
+      <category>ai</category>
+      <category>opinion</category>
+    </item>
+    <item>
+      <title>What Python Developers Really Think About AI? A EuroPython 2025 Report</title>
+      <link>https://note35.github.io/about/blog/20250801-europython2025</link>
+      <guid isPermaLink="true">https://note35.github.io/about/blog/20250801-europython2025</guid>
+      <pubDate>Fri, 01 Aug 2025 00:00:00 GMT</pubDate>
+      <description>Is Python becoming an AI-first ecosystem? My key takeaways from EuroPython 2025 on the tools, trends, and developer sentiment shaping our future.</description>
+      <category>ai</category>
+      <category>takeaways</category>
+    </item>
+  </channel>
+</rss>
