@@ -6,7 +6,7 @@
     <description>Thoughts, tutorials, and insights about Python, software engineering, and technology.</description>
     <language>en</language>
     <lastBuildDate>Sun, 02 Aug 2026 00:00:00 GMT</lastBuildDate>
-    <atom:link href="https://note35.github.io/about/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://note35.github.io/about/blog/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AI Can Write the Code, But Can It Earn Trust? Contributing to Linux, Kubernetes, and CPython with Agentic Coding</title>
       <link>https://note35.github.io/about/blog/20260802-ai-slop-and-trust</link>
