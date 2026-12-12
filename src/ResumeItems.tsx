@@ -14,6 +14,10 @@ export const ResumeItems: Array<ResumeItem> = [
     "job_description": `
 *Completed Projects*
 
+**TL - UGC Translation** (2026-):
+
+- Drove 0-to-1 UGC translation well-lit path across 4 stakeholder orgs and 3 time zones, driving cross-team alignment and execution.
+
 **TL – 1st Backend Tier for Google Reviews Offline Consumption** (2025-):
 
 - Backend owner of the offline‑consumption stack. Revamped the entire stack, delivering a cross‑team aligned architecture that reduces latency and ownership complexity and enhances extensibility.
