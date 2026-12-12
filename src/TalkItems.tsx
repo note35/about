@@ -13,6 +13,18 @@ export interface TalkItem {
 export const TalkItems: Array<TalkItem> = [
   {
     "year": "2026",
+    "reason": "PyCon Korea LT",
+    "title": "Reviewing PyCon Taiwan Proposal by AI?",
+    "excerpt": "A real-world exploration of using AI to review conference proposals.",
+    "links": [{
+      "source": "Slide",
+      "url": "https://speakerdeck.com/note35/review-pycon-proposal-by-ai"
+    }],
+    "tags": [
+      "ai",
+    ]
+  }, {
+    "year": "2026",
     "reason": "Tokyo Python Meetup",
     "title": "Monty",
     "excerpt": "A 5 minutes lighting talk about Pydantic Monty.",
