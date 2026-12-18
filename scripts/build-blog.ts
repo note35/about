@@ -8,7 +8,7 @@ export interface BlogMetadata {
   date: string;
   author: string;
   tags: string[];
-  readTime: string;
+  readMinutes: number;
 }
 
 // Parse markdown's frontmatter.
@@ -44,8 +44,9 @@ function parseFrontmatter(markdown: string): { metadata: BlogMetadata; content: 
 }
 
 
-// Define paths
+// Define paths. English posts are blog/<slug>.md; a Chinese version sits next to it as blog/<slug>.zh.md.
 const postsDir = path.join(process.cwd(), 'blog');
+const ZH_SUFFIX = '.zh.md';
 const outputDir = path.join(process.cwd(), 'src', 'generated'); // Output to src/generated
 const outputFile = path.join(outputDir, 'blog-data.ts');
 const rssFile = path.join(process.cwd(), 'public', 'blog', 'rss.xml'); // Vite copies public/ into dist/
@@ -56,12 +57,13 @@ const RSS_MAX_ITEMS = 20;
 
 console.log('🚀 Starting post conversion script...');
 
-// Helper function to calculate reading time
-function calculateReadTime(content) {
-  const wordsPerMinute = 200;
-  const wordCount = content.split(/\s+/).length;
-  const minutes = Math.ceil(wordCount / wordsPerMinute);
-  return `${minutes} min read`;
+// Helper function to calculate reading time in minutes: about 200 words per minute, and 400 characters per
+// minute for Chinese (and Japanese) text.
+const CJK = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g;
+function calculateReadMinutes(content: string): number {
+  const cjkChars = (content.match(CJK) ?? []).length;
+  const words = content.replace(CJK, ' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(cjkChars / 400 + words / 200));
 }
 
 // Escape special characters for XML.
@@ -74,7 +76,7 @@ function escapeXml(text: string): string {
     .replace(/'/g, '&apos;');
 }
 
-// Build an RSS 2.0 feed of the latest posts. Expects posts sorted newest first.
+// Build an RSS 2.0 feed of the latest posts (English only). Expects posts sorted newest first.
 function buildRss(posts: BlogMetadata[]): string {
   const items = posts.slice(0, RSS_MAX_ITEMS).map((post) => {
     const url = escapeXml(`${SITE_URL}/blog/${post.slug}`);
@@ -114,27 +116,46 @@ if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
 }
 
+function readPost(filename: string, slug: string) {
+  const fullPath = path.join(postsDir, filename);
+  const fileContents = fs.readFileSync(fullPath, 'utf8');
+  const { metadata, content } = parseFrontmatter(fileContents);
+
+  return {
+    slug,
+    content,
+    title: metadata.title,
+    excerpt: metadata.excerpt,
+    date: metadata.date,
+    author: metadata.author,
+    tags: metadata.tags,
+    readMinutes: calculateReadMinutes(content),
+  };
+}
+
 try {
-  const filenames = fs.readdirSync(postsDir);
+  const filenames = fs.readdirSync(postsDir).filter((filename) => path.extname(filename) === '.md');
 
   const allPosts = filenames
-    .filter((filename) => path.extname(filename) === '.md')
-    .map((filename) => {
-      const slug = filename.replace(/\.md$/, '');
-      const fullPath = path.join(postsDir, filename);
-      const fileContents = fs.readFileSync(fullPath, 'utf8');
-      const { metadata, content } = parseFrontmatter(fileContents);
-      const readTime = calculateReadTime(content);
+    .filter((filename) => !filename.endsWith(ZH_SUFFIX))
+    .map((filename) => readPost(filename, filename.replace(/\.md$/, '')));
 
+  // Chinese versions. date, author and tags can be left out; they default to the English post's.
+  const englishBySlug = new Map(allPosts.map((post) => [post.slug, post]));
+  const zhPosts = filenames
+    .filter((filename) => filename.endsWith(ZH_SUFFIX))
+    .map((filename) => {
+      const slug = filename.slice(0, -ZH_SUFFIX.length);
+      const english = englishBySlug.get(slug);
+      if (!english) {
+        throw new Error(`blog/${filename} has no English version: add blog/${slug}.md or fix the file name`);
+      }
+      const post = readPost(filename, slug);
       return {
-        slug,
-        content,
-        title: metadata.title,
-        excerpt: metadata.excerpt,
-        date: metadata.date,
-        author: metadata.author,
-        tags: metadata.tags,
-        readTime,
+        ...post,
+        date: post.date ?? english.date,
+        author: post.author ?? english.author,
+        tags: post.tags ?? english.tags,
       };
     });
 
@@ -151,16 +172,20 @@ export interface BlogPost {
   date: string;
   author: string;
   tags: string[];
-  readTime: string;
+  readMinutes: number;
 }
 
+// English posts, newest first.
 export const allPosts: BlogPost[] = ${JSON.stringify(allPosts, null, 2)};
+
+// Chinese versions (blog/<slug>.zh.md), with the same slugs as their English posts.
+export const zhPosts: BlogPost[] = ${JSON.stringify(zhPosts, null, 2)};
 `;
 
   // Write the file
   fs.writeFileSync(outputFile, fileContent);
 
-  console.log(`✅ Successfully converted ${allPosts.length} posts to ${outputFile}`);
+  console.log(`✅ Successfully converted ${allPosts.length} posts (${zhPosts.length} with a Chinese version) to ${outputFile}`);
 
   // Write the RSS feed
   fs.mkdirSync(path.dirname(rssFile), { recursive: true });

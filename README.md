@@ -73,6 +73,22 @@ The new blog system supports:
 - Responsive design
 - SEO-friendly URLs
 
+### Chinese versions
+
+A post can have a Traditional Chinese version next to the English one:
+
+```
+blog/
+├── 20250801-europython2025.md      # English: /about/blog/20250801-europython2025
+└── 20250801-europython2025.zh.md   # Chinese: /about/blog/20250801-europython2025/zh
+```
+
+- The Chinese file needs `title` and `excerpt`. `date`, `author`, and `tags` can be left out; they default to the English post's.
+- Only posts with a Chinese version link to it, with a "中文版" link under the title. The Chinese page links back with "English". (The blog list stays English only until the whole site supports Chinese.)
+- Both versions share one giscus comment thread.
+- The RSS feed (`/about/blog/rss.xml`) stays English only.
+- `npm run blog` fails if a `.zh.md` file has no English file with the same name.
+
 ## Migration Notes
 
 [2025-Aug] This project has been completely rewritten from the old Material-UI + Create React App setup to:

@@ -1,18 +1,41 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, Navigate } from 'react-router-dom'
 import { format } from 'date-fns'
-import { ArrowLeft, Calendar, Rss, Tag, User } from 'lucide-react'
+import { ArrowLeft, Calendar, Languages, Rss, Tag, User } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeRaw from 'rehype-raw'
 import { useState, useEffect } from 'react'
-import { getAllBlogPosts, getBlogPostBySlug, BlogPost } from './utils/blogUtils'
+import { getAllBlogPosts, getBlogPostBySlug, hasChinese, BlogPost } from './utils/blogUtils'
+import { absoluteUrl, LANG_CODE, pathFor, useLang, type Lang } from './utils/lang'
 import Giscus from '@giscus/react';
 import 'highlight.js/styles/github.css'
 
+// Text around a post. A post can have a Chinese version at /blog/<slug>/zh; the blog list stays English.
+const POST_TEXT: Record<Lang, {
+  backToBlog: string
+  date: (date: Date) => string
+  readTime: (minutes: number) => string
+  otherVersion: string
+}> = {
+  en: {
+    backToBlog: 'Back to Blog',
+    date: (date) => format(date, 'MMMM d, yyyy'),
+    readTime: (minutes) => `${minutes} min read`,
+    otherVersion: '中文版',
+  },
+  zh: {
+    backToBlog: '回到部落格',
+    date: (date) => format(date, 'yyyy年M月d日'),
+    readTime: (minutes) => `約 ${minutes} 分鐘`,
+    otherVersion: 'English',
+  },
+}
+
 export function Blog() {
   const { slug } = useParams()
+  const lang = useLang()
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [currentPost, setCurrentPost] = useState<BlogPost | null>(null)
   const [loading, setLoading] = useState(true)
@@ -26,7 +49,7 @@ export function Blog() {
         setPosts(allPosts)
         
         if (slug) {
-          const post = await getBlogPostBySlug(slug)
+          const post = await getBlogPostBySlug(slug, lang)
           setCurrentPost(post)
         }
       } catch (err) {
@@ -38,7 +61,7 @@ export function Blog() {
     }
     
     loadPosts()
-  }, [slug])
+  }, [slug, lang])
 
   if (loading) {
     return (
@@ -67,6 +90,10 @@ export function Blog() {
   
   if (slug) {
     if (!currentPost) {
+      // A Chinese URL for a post without a Chinese version: show the English post.
+      if (lang === 'zh') {
+        return <Navigate to={`/blog/${slug}`} replace />
+      }
       return (
         <div className="text-center py-12">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">Post Not Found</h1>
@@ -82,6 +109,10 @@ export function Blog() {
       )
     }
 
+    const text = POST_TEXT[lang]
+    const englishPath = `/blog/${slug}`
+    const translated = hasChinese(slug)
+
     return (
       <article className="max-w-4xl mx-auto">
         <Helmet>
@@ -92,6 +123,9 @@ export function Blog() {
           />
           <meta property="og:title" content={currentPost.title} />
           <meta property="og:description" content={currentPost.excerpt} />
+          {translated && <link rel="alternate" hrefLang={LANG_CODE.en} href={absoluteUrl(englishPath)} />}
+          {translated && <link rel="alternate" hrefLang={LANG_CODE.zh} href={absoluteUrl(pathFor(englishPath, 'zh'))} />}
+          {translated && <link rel="alternate" hrefLang="x-default" href={absoluteUrl(englishPath)} />}
         </Helmet>
 
         <Link 
@@ -99,7 +133,7 @@ export function Blog() {
           className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 transition-colors"
         >
           <ArrowLeft size={16} />
-          Back to Blog
+          {text.backToBlog}
         </Link>
         
         <header className="mb-8">
@@ -111,9 +145,19 @@ export function Blog() {
             </div>
             <div className="flex items-center gap-2">
               <Calendar size={16} />
-              <span>{format(new Date(currentPost.date), 'MMMM d, yyyy')}</span>
+              <span>{text.date(new Date(currentPost.date))}</span>
             </div>
-            <span>{currentPost.readTime}</span>
+            <span>{text.readTime(currentPost.readMinutes)}</span>
+            {translated && (
+              <Link
+                to={pathFor(englishPath, lang === 'zh' ? 'en' : 'zh')}
+                lang={lang === 'zh' ? LANG_CODE.en : LANG_CODE.zh}
+                className="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors"
+              >
+                <Languages size={16} />
+                {text.otherVersion}
+              </Link>
+            )}
           </div>
           <div className="flex flex-wrap gap-2">
             {currentPost.tags.map((tag: string, index: number) => (
@@ -137,12 +181,18 @@ export function Blog() {
           </ReactMarkdown>
         </div>
         <div className="giscus-container">
+          {/*
+            The Chinese version shares the English post's comments: giscus names a discussion after the page path
+            (about/blog/<slug>), so the Chinese page asks for the English path's discussion.
+          */}
           <Giscus
+            key={lang}
             repo="note35/about"
             repoId="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ="
             category="General"
             categoryId="DIC_kwDOEZx1zM4CueN3"
-            mapping="pathname"
+            mapping={lang === 'zh' ? 'specific' : 'pathname'}
+            term={lang === 'zh' ? `${import.meta.env.BASE_URL}blog/${slug}`.slice(1) : undefined}
             
             // Optional props
             id="comments"
@@ -151,7 +201,7 @@ export function Blog() {
             emitMetadata="0"
             inputPosition="bottom"
             theme="preferred_color_scheme"
-            lang="en"
+            lang={LANG_CODE[lang]}
             loading="lazy"
           />
         </div>
@@ -193,7 +243,7 @@ export function Blog() {
                 <Calendar size={16} />
                 <span>{format(new Date(post.date), 'MMM d, yyyy')}</span>
                 <span>•</span>
-                <span>{post.readTime}</span>
+                <span>{POST_TEXT.en.readTime(post.readMinutes)}</span>
               </div>
               
               <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-300 mb-3">

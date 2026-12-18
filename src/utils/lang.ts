@@ -1,0 +1,25 @@
+import { useLocation } from 'react-router-dom'
+
+// Site languages. English is the default; a page's Chinese version lives at its English URL plus "/zh".
+// For now only blog posts have one: /blog/<slug> -> /blog/<slug>/zh.
+export type Lang = 'en' | 'zh'
+
+// Language codes for <html lang>, hreflang, and giscus.
+export const LANG_CODE = { en: 'en', zh: 'zh-TW' } as const satisfies Record<Lang, string>
+
+const ZH_PATH = /\/zh\/?$/
+
+// Language of the current page, from its URL.
+export function useLang(): Lang {
+  return ZH_PATH.test(useLocation().pathname) ? 'zh' : 'en'
+}
+
+// Router path of a page in the given language, from its English path.
+export function pathFor(englishPath: string, lang: Lang): string {
+  return lang === 'zh' ? `${englishPath.replace(/\/$/, '')}/zh` : englishPath
+}
+
+// Absolute URL of a router path, for hreflang links.
+export function absoluteUrl(path: string): string {
+  return `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`
+}
