@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-TW" data-rh="lang"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/about/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/about/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/about/favicon_io/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/about/favicon_io/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Turn on dark mode before the first paint, because pages are prerendered in light mode.
+      // Same rule as src/contexts/ThemeContext.tsx: the saved choice, else the system setting.
+      try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+    <title>AI 上工：蒙眼送 PR 給 Airflow</title>
+    <link rel="alternate" type="application/rss+xml" title="Kir Chou's Blog" href="https://note35.github.io/about/blog/rss.xml">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y210YQ598Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Y210YQ598Z');
+    </script>
+    <script type="module" crossorigin="" src="/about/assets/index-D4vmCyc4.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/about/assets/index-DkOA1Vix.css">
+  <link rel="alternate" hreflang="en" href="https://note35.github.io/about/blog/20251104-open-source-vibe-coding/" data-rh="true"><link rel="alternate" hreflang="zh-TW" href="https://note35.github.io/about/blog/20251104-open-source-vibe-coding/zh/" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://note35.github.io/about/blog/20251104-open-source-vibe-coding/" data-rh="true"><meta name="description" content="AI 能蒙眼送出 PR 嗎？一場在 PyCon JP 2025 針對 Apache Airflow 進行的「vibe coding」實驗。" data-rh="true"><meta property="og:title" content="AI 上工：蒙眼送 PR 給 Airflow" data-rh="true"><meta property="og:description" content="AI 能蒙眼送出 PR 嗎？一場在 PyCon JP 2025 針對 Apache Airflow 進行的「vibe coding」實驗。" data-rh="true"></head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors"><nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 transition-colors"><div class="container mx-auto px-4 max-w-6xl"><div class="flex justify-between h-16"><div class="flex items-center"><a class="text-xl font-bold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors" href="/about">Kir Chou</a></div><div class="hidden md:flex items-center space-x-8"><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about">About</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/resume">Resume</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/talks">Talks</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/toys">Toys</a><a aria-current="page" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-primary-600 bg-primary-50 dark:bg-primary-900 dark:text-primary-400" href="/about/blog">Blog</a><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button></div><div class="md:hidden flex items-center space-x-2"><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button type="button" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 p-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu "><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></div></nav><main class="container mx-auto px-4 py-8 max-w-6xl"><article class="max-w-4xl mx-auto"><a class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 transition-colors" href="/about/blog"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left "><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>回到部落格</a><header class="mb-8"><h1 class="text-4xl font-bold text-gray-900 dark:text-gray-200 mb-4">AI 上工：蒙眼送 PR 給 Airflow</h1><div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-6"><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user "><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Kir Chou</span></div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar "><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg><span>2025年11月4日</span></div><span>約 5 分鐘</span><a lang="en" class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors" href="/about/blog/20251104-open-source-vibe-coding"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages "><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>English</a></div><div class="flex flex-wrap gap-2"><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>ai</span><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>sprint</span></div></header><div class="markdown-content"><blockquote>
+<p>AI-translated</p>
+</blockquote>
+<p>Vibe coding 很棒，但純粹由 AI 驅動的工作流程，真的能為開源專案出一份力嗎？為了實際驗證，我在 <a href="https://pyconjp.connpass.com/event/361701/">PyCon JP 2025 sprint</a> 設計了一場極端的實驗。</p>
+<p>Sprint 是很經典的開發者聚會：維護者、貢獻者和新手齊聚一堂，一起解決開源 repo 中真實存在的 issue。通常維護者會帶你看某個 bug 或功能，接著你就一頭栽進去、開始 debug，最後送出 pull request。</p>
+<p>在這次實驗中，我給自己設下了一連串嚴格的限制：</p>
+<ul>
+<li><strong>只當中間人</strong>：我只扮演維護者與 AI 之間的橋梁。</li>
+<li><strong>不看 issue</strong>：手上這個 issue 的內容，我一個字都不讀。</li>
+<li><strong>不碰程式碼</strong>：我自己絕不修改程式碼，patch 一律由 AI 產生。</li>
+<li><strong>不實際執行驗證</strong>：我和 AI 都不執行程式碼；patch 從頭到尾都不會被執行，只經過 review。</li>
+</ul>
+<p>換句話說，這是一次蒙眼的開源貢獻：AI 要試著修好一個它連存在都不知道的問題。這個實驗會告訴我們，AI 在單打獨鬥的情況下，是否仍能產出有意義、維護者願意接受的 pull request——以及這是否會是未來貢獻流程的一種可行模式。</p>
+<p>所以下一步，就是找一個能把理論付諸實踐的目標。</p>
+<h1>目標：Apache Airflow</h1>
+<p>在 sprint 現場，我坐在兩位 Airflow 維護者 <a href="https://github.com/Lee-W">Lee Wei</a> 和 <a href="https://github.com/uranusjr">TP</a> 旁邊。雖然我從沒跟他們直接合作過，但以前在社群活動上見過他們，也聽說過他們主持 sprint 的亮眼經歷。Apache Airflow 的影響力廣泛，是理想的試驗場；這些因素讓我有信心向他們提出這個不按牌理出牌的實驗。</p>
+<p>我向他們說明了我的計畫，並請他們推薦幾個適合在 sprint 處理的 issue。Lee Wei 提供了 <a href="https://github.com/apache/airflow/issues/55521">https://github.com/apache/airflow/issues/55521</a> 和 <a href="https://github.com/apache/airflow/issues/53474">https://github.com/apache/airflow/issues/53474</a> 兩個可能的選項。</p>
+<p>結果第一個 issue 並不適合。它不符合我的第四個條件——<strong>不實際執行驗證</strong>——因為它需要執行程式碼，而我們無法取得執行結果。當我把這個 issue 餵進 prompt 時，AI 立刻就察覺到這個不相符的地方。</p>
+<p>排除第一個 issue 之後，我把注意力轉向第二個，開始了 vibe coding 的流程。</p>
+<h1>Vibe coding</h1>
+<p>到了 2025 年，「vibe coding」體驗中最令人興奮的部分，仍然發生在一開始。最初的火花過後，為了讓程式碼達到可以上線的程度，整個流程的節奏就會明顯放慢。我是否也會經歷同樣的模式呢？</p>
+<h2>使用 Gemini Pro 2.5</h2>
+<p>第一步，是把第二個 GitHub issue 的網址交給 AI IDE（由 Google 的 Gemini Pro 2.5 驅動），並開啟 Apache Airflow 的根目錄（<a href="https://github.com/apache/airflow">https://github.com/apache/airflow</a>）——沒有指定要編輯哪個檔案。IDE 找出了一個跟 <strong>Python JSON 編碼</strong>有關的 bug，並提議在 <a href="https://github.com/apache/airflow/blob/c3a0651b0c3739f5a842b0f49e1a11a0a385e862/airflow-core/src/airflow/serialization/serde.py#L196">serde.py</a> 中修正。</p>
+<pre><code>try:
+    import numpy
+    if isinstance(o, numpy.generic):
+        return o.item()
+    if isinstance(o, numpy.ndarray):
+        return o.tolist()
+except ImportError:
+    pass
+</code></pre>
+<p>我把這份 patch 提案拿給 TP 看之後，他提出了兩個很實際的問題，釐清了設計上的決策：</p>
+<ol>
+<li>為什麼需要檢查 numpy generic？</li>
+<li>為什麼會預期出現 ImportError？</li>
+</ol>
+<p>AI 分別回答：</p>
+<ol>
+<li><code>numpy.generic</code> 是大多數 NumPy 純量型別的基底類別。這個 issue 回報的雖然只有 <code>numpy.float64</code>，但其他像是 <code>numpy.int64</code>、<code>numpy.bool_</code> 等 NumPy 型別，因為都不是標準的 Python 型別，也會造成同樣的 JSON 序列化錯誤。</li>
+<li>numpy 並不是 Airflow 必要的核心相依套件。</li>
+</ol>
+<p>看完 AI 產生的回答後，TP 表示這個解法似乎不夠完整，建議再深入挖掘。（當維護者沒有直接指引具體答案時，這是很典型的反應。）</p>
+<p>值得注意的是，AI 最新的回答似乎幫助 TP 更清楚地理解了這個問題。他新增了一則<a href="https://github.com/apache/airflow/issues/53474#issuecomment-3342231243">留言</a>，向 issue 回報者釐清錯誤訊息。</p>
+<p>在 TP 回覆之後，Gemini Pro 2.5 就生不出其他修正方案了。由於得到的指引太有限，AI 開始鬼打牆，一再把同樣的修改套用到好幾個檔案上。我累壞了，只好先去吃午餐，讓腦袋清醒一下。</p>
+<p><strong>為什麼我不向 TP 多要一些提示</strong>？我的目標是讓 AI 表現得像個工程師——嘗試正確的解法，或是主動提問釐清。然而在這個案例中，模型卻一直堅持同一套錯誤的修正。</p>
+<h2>使用 Sonnet 4.5</h2>
+<p>這時我改用 Claude 網頁版上的 Sonnet 4.5（完整對話可以看<a href="https://claude.ai/share/868ccd0c-e3d5-40a7-a48c-71c942be0ea4">這裡</a>）。我沒有把 Gemini 做過的任何東西交給 Sonnet，而是請它從頭來過：先找出根本原因，再提出修正方案。</p>
+<p>Sonnet 同樣認定根本原因是 JSON 編碼的 bug，並給出了一套完整的解法。它建議在 <code>airflow/utils/asset_helpers.py</code> 加入一個輔助函式 <code>normalize_asset_metadata</code>，在儲存 metadata 之前先將它正確地序列化。</p>
+<pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">normalize_asset_metadata</span>(<span class="hljs-params">metadata_dict: <span class="hljs-type">Dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-type">Any</span>]</span>) -&gt; <span class="hljs-type">Dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-type">Any</span>]:
+    <span class="hljs-string">"""
+    Normalize Asset metadata to ensure JSON serializability.
+    This function should be called before creating AssetMetadata objects.
+    
+    Location to integrate: airflow/assets.py or wherever AssetMetadata is created
+    """</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_normalize_value</span>(<span class="hljs-params">value: <span class="hljs-type">Any</span></span>) -&gt; <span class="hljs-type">Any</span>:
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(value, <span class="hljs-built_in">dict</span>):
+            <span class="hljs-keyword">return</span> {k: _normalize_value(v) <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> value.items()}
+        <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(value, (<span class="hljs-built_in">list</span>, <span class="hljs-built_in">tuple</span>)):
+            <span class="hljs-keyword">return</span> [_normalize_value(item) <span class="hljs-keyword">for</span> item <span class="hljs-keyword">in</span> value]
+        <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(value, np.integer):
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>(value)
+        <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(value, np.floating):
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">float</span>(value)
+        <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(value, np.bool_):
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">bool</span>(value)
+        <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(value, np.ndarray):
+            <span class="hljs-keyword">return</span> value.tolist()
+        <span class="hljs-keyword">elif</span> <span class="hljs-built_in">isinstance</span>(value, np.complexfloating):
+            <span class="hljs-keyword">return</span> {<span class="hljs-string">"real"</span>: <span class="hljs-built_in">float</span>(value.real), <span class="hljs-string">"imag"</span>: <span class="hljs-built_in">float</span>(value.imag)}
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">return</span> value
+    
+    <span class="hljs-keyword">return</span> _normalize_value(metadata_dict)
+</code></pre>
+<p>TP 認為 Sonnet 的解法已經夠全面了。接著他請我找出新的 <strong>normalize_asset_metadata 輔助函式</strong>該在哪裡套用，並建議把這個函式移到別的目錄。</p>
+<p>PS：TP 和 Lee Wei 都指出，把這個輔助函式放在 airflow/utils 並不理想，因為專案的長期規劃（沒有公開的文件記載）最終會需要不同的架構。</p>
+<h2>打包成一個 pull request</h2>
+<p>我在 AI IDE 中用 Gemini Pro 2.5 找出所有需要套用這個函式的地方，並依照 Sonnet 4.5 的產出改寫相關程式碼。成果就是一個可以直接進入 review 的 <a href="https://github.com/apache/airflow/pull/56175/files">pull request</a>！</p>
+<p>依照我的限制，雖然我沒讀過 issue，卻依然能把這個解法跟我在 Python 資料轉換上的經驗，以及我的一場 PyCon 演講連結起來：<a href="https://www.youtube.com/watch?v=vhwWcPzvRvk">Type Erasure in Python</a>。</p>
+<p>維護者和我都看出了兩種可行的解法：</p>
+<ol>
+<li>逐一明確處理每一種特殊型別。</li>
+<li>引入一層涵蓋所有型別的通用封裝。</li>
+</ol>
+<p>AI 產生的 PR 實作了第一種做法。選擇這個做法的理由，在這則<a href="https://github.com/apache/airflow/issues/53474#issuecomment-3342414047">留言</a>中有詳細說明。</p>
+<h1>心得</h1>
+<p>整個任務——找出新函式要套用的地方、更新程式碼，再到送出 pull request——花了不到四個小時。我一大早就開始，完成所有修改後，大約下午 3 點就收工了。</p>
+<p>在 PyCon JP Sprint 期間，我用一份<a href="https://docs.google.com/presentation/d/1Ft5jPegcGFFoOtk1MGjtXkhElb_GN87N1-BUmFH4vEM/edit?slide=id.g384671eb448_17_13#slide=id.g384671eb448_17_13">簡報</a>簡短分享了這次的成果：</p>
+<pre><code>Title: Blind Bug Fixing with LLM?
+
+- Issue #53474: PR - https://github.com/apache/airflow/pull/56175/files
+- Issue: JSON serialization issue for np.float64 in extra.
+- Progress: Implemented 1 possible solution + Recognized other solutions.
+- Next step: Core dev to follow-up the best solutions. 
+- LLM limitations
+  - Core dev identifies the issue that LLM may be able to solve.
+  - Dev needs help from core dev to know if the LLM result is on the right track.
+  - The final decision still needs to be continued by humans.
+  - Preparing this slide needs context beyond the context I had during vibe coding.
+
+Takeaways: LLM can create a PR even without any project setup and repro.
+</code></pre>
+<p>這次經驗展現了「vibe coding」的威力，同時也凸顯出人類溝通不可或缺的角色。即使到了 2025 年，AI 依然很難對開源專案做出有意義的貢獻，因為它缺乏對人類經驗的脈絡理解。當被要求釐清模稜兩可的需求時，它同樣力有未逮。一個很有潛力的做法，是把同一個問題拋給多個模型，再協調它們彼此合作，讓每個模型補足其他模型的盲點。隨著 AI 持續快速演進，我打算定期回頭檢視這個策略。</p>
+<blockquote>
+<p>在 <a href="https://youtu.be/Sf2AqQ5a38Y?si=AW0btcqM5yrItC7l&amp;t=2645">EuroPython 的閉幕座談</a>中，Brett Cannon 被問到：「你認為 AI 會對維護者造成風險嗎？」他回答：「不會——我認為渴望與他人互動、建立連結，本來就是人性的一部分。」</p>
+</blockquote>
+<p>到了 2025 年，我體認到 AI 仍然無法企及人類貢獻的深度與細膩。不過，我也不確定距離那個里程碑還有多遠。無論我偏向樂觀還是悲觀，我都相信它可能會比我們預期的更早到來。</p></div><div class="giscus-container"><giscus-widget id="comments" repo="note35/about" repoid="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ=" category="General" categoryid="DIC_kwDOEZx1zM4CueN3" mapping="specific" term="about/blog/20251104-open-source-vibe-coding" strict="0" reactionsenabled="1" emitmetadata="0" inputposition="bottom" theme="light" lang="zh-TW" loading="lazy" host="https://giscus.app"></giscus-widget></div></article></main><div class="text-center text-gray-500 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-700 pt-8 px-4"><p>© Kir 2026</p><p class="mt-2">This site is built with TypeScript, React, Tailwind CSS, and hosted on GitHub Pages</p><p class="mt-2">Made with ❤️ using <a href="https://cursor.sh/" target="_blank" rel="noopener noreferrer" class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline">Cursor</a> vibe coding</p></div></div></div>
+  
+
+</body></html>

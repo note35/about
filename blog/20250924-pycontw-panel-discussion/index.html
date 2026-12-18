@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-rh="lang"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/about/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/about/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/about/favicon_io/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/about/favicon_io/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Turn on dark mode before the first paint, because pages are prerendered in light mode.
+      // Same rule as src/contexts/ThemeContext.tsx: the saved choice, else the system setting.
+      try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+    <title>I Moderated My First Panel Discussion – Behind the Scenes at PyCon TW 2025</title>
+    <link rel="alternate" type="application/rss+xml" title="Kir Chou's Blog" href="https://note35.github.io/about/blog/rss.xml">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y210YQ598Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Y210YQ598Z');
+    </script>
+    <script type="module" crossorigin="" src="/about/assets/index-D4vmCyc4.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/about/assets/index-DkOA1Vix.css">
+  <link rel="alternate" hreflang="en" href="https://note35.github.io/about/blog/20250924-pycontw-panel-discussion/" data-rh="true"><link rel="alternate" hreflang="zh-TW" href="https://note35.github.io/about/blog/20250924-pycontw-panel-discussion/zh/" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://note35.github.io/about/blog/20250924-pycontw-panel-discussion/" data-rh="true"><meta name="description" content="60 minutes on stage. 12 months of planning. Discover the strategy, research, and logistics behind my first time moderating a main stage panel at PyCon TW 2025." data-rh="true"><meta property="og:title" content="I Moderated My First Panel Discussion – Behind the Scenes at PyCon TW 2025" data-rh="true"><meta property="og:description" content="60 minutes on stage. 12 months of planning. Discover the strategy, research, and logistics behind my first time moderating a main stage panel at PyCon TW 2025." data-rh="true"></head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors"><nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 transition-colors"><div class="container mx-auto px-4 max-w-6xl"><div class="flex justify-between h-16"><div class="flex items-center"><a class="text-xl font-bold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors" href="/about">Kir Chou</a></div><div class="hidden md:flex items-center space-x-8"><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about">About</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/resume">Resume</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/talks">Talks</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/toys">Toys</a><a aria-current="page" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-primary-600 bg-primary-50 dark:bg-primary-900 dark:text-primary-400" href="/about/blog">Blog</a><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button></div><div class="md:hidden flex items-center space-x-2"><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button type="button" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 p-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu "><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></div></nav><main class="container mx-auto px-4 py-8 max-w-6xl"><article class="max-w-4xl mx-auto"><a class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 transition-colors" href="/about/blog"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left "><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Back to Blog</a><header class="mb-8"><h1 class="text-4xl font-bold text-gray-900 dark:text-gray-200 mb-4">I Moderated My First Panel Discussion – Behind the Scenes at PyCon TW 2025</h1><div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-6"><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user "><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Kir Chou</span></div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar "><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg><span>September 24, 2025</span></div><span>12 min read</span><a lang="zh-TW" class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors" href="/about/blog/20250924-pycontw-panel-discussion/zh"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages "><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>中文版</a></div><div class="flex flex-wrap gap-2"><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>ai</span><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>pycon</span></div></header><div class="markdown-content"><p>Ever wonder how a panel discussion goes from a vague idea to a main-stage event? Let me pull back the curtain on my experience moderating at PyCon TW 2025—a journey that took eight months.</p>
+<p>Panel discussions are deceptively difficult. Done well, they're the highlight of a conference. Done poorly, they're a cringeworthy waste of everyone's time. This might be why PyCon TW, a more than 10 years old conference, had only hosted <a href="https://www.youtube.com/watch?v=HDwnfhYl5Fg">one Chinese-language panel</a> in 2023.</p>
+<p>So, what makes them so tough? In this article, I'm sharing the full playbook: the strategy, the unexpected hurdles, and the hard-won lessons from my 8 months-long adventure in panel moderation.</p>
+<h1>The Idea That Wouldn't Let Go</h1>
+<p>My push for a panel at PyCon TW actually started two years ago. In 2023, inspired by the incredible virtual panels at PyCon APAC 2021, I championed the idea within the Program team. I kept asking, "Why don't we have this at PyCon TW?"</p>
+<p>But when the opportunity arose to moderate that first panel myself, I declined. Imposter syndrome hit hard. The thought of leading our first-ever panel on a topic like LLM, where I wasn't an expert, was daunting. We were fortunate that YYC, our conference founder, stepped in and masterfully handled that milestone session.</p>
+<p>Still, the idea never left me. Attending PyCon US 2023 and EuroPython 2024, I saw again and again how central panel discussions were to the community. Having given eight talks at PyCon TW since 2017, I knew I was ready for a new challenge. It was time to stop just advocating for a panel and finally step up to the moderator's podium.</p>
+<h1>Defining the Roadmap</h1>
+<p>The decision was made on a snowy slope. While shredding the backcountry with Justin, the PyCon TW 2025 Programme Lead, I impulsively signed up to be the event’s moderator. Instantly my mind started to map out the mountain of work that lay ahead. It all boiled down to a handful of core questions that would steer me for the next months.</p>
+<ul>
+<li><strong>What does a moderator actually do?</strong> More than just firing off questions, a moderator shapes the conversation, keeps the pace, and pulls the audience into the dialogue.</li>
+<li><strong>What topic can sustain an hour of genuine interest?</strong> The subject had to be compelling enough to hold the crowd’s attention from start to finish.</li>
+<li><strong>Which voices will bring that topic to life?</strong> Selecting the right panelists was only the first step; I also had to design a pre‑discussion plan so that the on‑stage conversation would feel cohesive, not like a series of disconnected Q&amp;A snippets.</li>
+<li><strong>How do I orchestrate the logistics?</strong> From staging an experimental recording session during the pre‑conference speaker night to coordinating the final schedule and stage layout, every detail had to fit together like a well‑tuned instrument.</li>
+</ul>
+<p>With those questions in hand, the road from idea to execution became a clear path.</p>
+<h2>🧭 Step 0 – The Moderator’s Playbook</h2>
+<p>It’s funny—I’ve attended dozens of panel discussions, but I realized I’d never truly watched the moderator. My attention, like everyone else’s, was always on the panelists and their answers. I quickly learned that a great moderator is like a great film editor: their work is invisible, but they shape the entire experience.</p>
+<p>The role is far more than just opening remarks and a closing thank you. I broke down the moderator's core responsibilities into four key areas:</p>
+<ul>
+<li><strong>Architect the Conversation</strong>: Don't just ask questions; structure them into themed sections. My job was to guide the discussion from one point to the next with smooth transitions and insightful follow-up questions.</li>
+<li><strong>Manage the Clock</strong>: This is non-negotiable. I did some "panel math" and realized that in a 60-minute session, you only have time for about five major questions. A complex question involving all panelists can easily take 7-10 minutes, while a quick one for a single person takes 3-5.</li>
+<li><strong>Balance the Voices</strong>: Ensure every panelist gets a chance to shine and that questions are distributed evenly. No one should dominate the conversation, and no one should be left out.</li>
+<li><strong>Be the Host</strong>: Ultimately, the moderator's job is to create a welcoming and energetic atmosphere on stage, making both the panelists and the audience feel comfortable.</li>
+</ul>
+<p>To learn how to put this into practice, I created my own study guide by analyzing a few master moderators.</p>
+<h3>The Study Guide: Inside the Minds of Seasoned Moderators</h3>
+<ul>
+<li><strong>The Masterclass in Facilitation: <a href="https://www.nobelprize.org/events/nobel-prize-dialogue/tokyo-2025/panellists/adam-smith-2-3-2-3/">Adam Smith</a> (<a href="https://www.nobelprize.org/the-impact-of-ai/">Nobel Prize Dialogue Tokyo 2025</a>)</strong>: Having attended this event for years, I knew Adam was the one to watch. His panels feature Nobel laureates—literally the smartest people in their fields. <strong>My Takeaway</strong>: He never pretends to be an expert. Instead, he excels at making complex topics accessible and guiding brilliant minds through a coherent conversation. This was the style I wanted to emulate.</li>
+<li><strong>The Expert-Led Deep Dive: <a href="https://www.youtube.com/watch?v=0j8euKVjirg">The CPython Panel (EuroPython 2025)</a></strong>: This panel is moderated by CPython Core Developers Pablo and Łukasz. It’s a great example of what to do when the moderator is also a domain expert. <strong>My Takeaway</strong>: They use their deep knowledge to ask sharp, insightful follow-ups. This taught me how to leverage my own expertise on certain topics without dominating the discussion.</li>
+<li><strong>The Blueprint for Structure: <a href="https://www.youtube.com/watch?v=Sf2AqQ5a38Y">The Closing Panel (EuroPython 2025)</a></strong>: Here, the conference organizers moderated a diverse group of prominent community members. <strong>My Takeaway</strong>: Their rundown was crystal clear. They demonstrated how to create a solid narrative arc that carries the discussion from beginning to end, which became the blueprint for my own panel's structure.</li>
+</ul>
+<h2>🎯 Step 1 – Sparking Curiosity: Picking a Topic That Keeps an Audience Hooked</h2>
+<p>The initial spark came from a conversation with Justin. We were both fascinated by AI's real-world impact on software engineers. Our curiosity sharpened about eight months before the conference when headlines were reporting <a href="https://www.reddit.com/r/hackernews/comments/1iuk0vp/software_engineering_job_openings_hit_fiveyear_low/">an all-time low in engineering job postings</a>. The question wasn't just academic anymore; it felt urgent and deeply relevant to our community.</p>
+<p>At first, I settled on a broad theme: "The Impact of AI." It felt like a smart, strategic choice. The topic was hot, guaranteeing audience interest, and its breadth made it easy to find panelists. I figured I could invite experts from various fields and simply tailor questions to their backgrounds.
+But a key observation at EuroPython made me rethink everything. I noticed that in public forums, speakers were reluctant to address the core fear directly: "Will AI replace humans?" The conversation always seemed to dance around the issue.</p>
+<p>That's when it clicked. A generic "AI Impact" discussion wasn't enough. We needed to tackle the underlying tension head-on, but in a way that was constructive, not just fear-mongering. I reframed the entire panel around a sharper, more provocative question: <strong>"Coexisting with AI: Will Experts Adapt or Lead?"</strong>.</p>
+<p>This new title did three things perfectly: it acknowledged the challenge ("Coexisting"), presented the two possible paths ("Adapt or Lead"), and transformed a vague topic into a focused, compelling debate.</p>
+<h2>🔗 Step 2 – Building Your Dream Panel: Selecting Voices That Amplify the Conversation</h2>
+<p>With a compelling topic locked in, the next challenge was finding the right minds to discuss it. From the start, I had a few non-negotiable principles for building the panel:</p>
+<ol>
+<li><strong>Diversity is Essential</strong>: I needed a mix of genders, industries, and backgrounds to ensure a rich conversation, not an echo chamber.</li>
+<li><strong>Local Representation Matters</strong>: Since our keynotes are often international, I knew we needed a strong voice to represent the vibrant tech community here in Taiwan.</li>
+<li><strong>Be Realistic</strong>: Our primary candidates would be our keynote speakers. My backup plan was to tap into the pool of talented speakers whose proposals were accepted through our CFP.</li>
+</ol>
+<p>This whole phase was a calculated risk. We were sending out keynote invitations without knowing who would accept, let alone agree to the extra commitment of a panel. To mitigate this, I built a shadow list of potential candidates I could contact if things went south. We sent the invitations, crossed our fingers, and waited.</p>
+<p>Then, the good news started rolling in. To my immense relief, every confirmed keynote speaker accepted my invitation to join the panel!
+We had an incredible lineup with a fantastic mix of industry experience and gender diversity. But when I looked at the roster, I spotted the gap I’d been worried about: including myself, everyone was based internationally.</p>
+<p>This is where Justin had a brilliant idea. He suggested inviting YC from MediaTek. As a local expert in the semi-conductor industry who had published AI-related research, he was the perfect final piece of the puzzle.</p>
+<h2>🧠 Step 3 – Immersive Preparation: The AI Deep Dive</h2>
+<p>Our team was assembled. Now, it was time to figure out what we were going to talk about.</p>
+<h3>Part1: From Novice to Navigator</h3>
+<p>A moderator is supposed to be the expert on stage, right?</p>
+<p>Eight months before the conference, I wasn't. <a href="https://note35.github.io/about/talks">My speaking background</a> was in data engineering with Apache Beam; I never imagined I’d be the one leading a conversation on AI. To guide this panel authentically, I knew my first and most important task was to educate myself. I had to become the moderator this topic deserved.</p>
+<p>I created a total immersion plan that covered theory, community sentiment, and practical application.</p>
+<h4>Building the Foundation (The Theory)</h4>
+<ul>
+<li>I completed my company's entire AI basics curriculum, covering Transformers, Reinforcement Learning, Fine-tuning, and Prompt Engineering.</li>
+<li>I went back and finished some AI math classes I had previously put on hold.</li>
+</ul>
+<h4>Constant Immersion (The Community)</h4>
+<ul>
+<li>Listening &amp; Watching: I consumed 1-2 podcasts and 3-5 YouTube videos on AI advancements every single week.</li>
+<li>Field Research: At EuroPython 2025, my schedule was packed with AI-related talks.</li>
+<li>Human Barometer: I constantly asked people I met—from students to retirees—the same questions: "Do you use AI? How? Are you worried it will replace your job?" (If a random Asian guy in Europe asked you this, it was probably me.)</li>
+</ul>
+<h4>Practical Application (The Tools)</h4>
+<ul>
+<li>I integrated AI coding assistants like Cursor and Vibe Code into my daily development workflow.</li>
+<li>I used AI as a learning partner for everything, from suggesting new swimming techniques to generating recipes for dinner.</li>
+</ul>
+<p>The result of this deep dive was transformative. I didn't just gain knowledge; I gained a nuanced perspective. My initial pessimism about AI replacing humans evolved into concrete, optimistic advice on how we can coexist with it. I could finally explain AGI definition, detail the limitations of transformers, and, most importantly, I felt the confidence I needed to moderate.</p>
+<p>For anyone grappling with AI anxiety, my advice is simple: dive in. Active, hands-on learning is the best antidote to fear.</p>
+<h3>Part 2: Crafting the Conversation</h3>
+<p>My research wasn't just for my own confidence; it was the foundation for the panel's agenda. I followed one golden rule: <strong>Ask questions your panelists are uniquely qualified to answer.</strong></p>
+<p>We finalized the agenda about two weeks before the conference, shortly after OpenAI's GPT-5 launch, and sent it to the panelists. Since our panel included a CPython Core Developer, an Open Source expert, a Sports Scientist, and an industry researcher (YC), the questions had to be precisely tailored.</p>
+<p>This meant strategically skipping generic, philosophical debates. For instance, I cut the question, "Is an LLM just searching or is it truly thinking?" because we didn't have a foundational model researcher on stage. Asking it would have led to speculation, not insight.</p>
+<p>Instead, the questions were laser-focused on their domains:</p>
+<ul>
+<li>How is AI impacting the job market for developers?</li>
+<li>What are the practical AI breakthroughs in academic research?</li>
+<li>How can open-source projects leverage "vibe coding" with AI?</li>
+<li>Where is AI driving real product innovation?</li>
+</ul>
+<p>This targeted approach is the key to a valuable panel. It respects the experts' time and ensures the audience leaves with credible, insightful answers.</p>
+<h2>🌟 Step 4 (bonus)- The Speaker Night Experiment: Testing Chemistry Before the Big Day</h2>
+<p>My goal was bigger than just one panel. I wanted the "Coexisting with AI" theme to permeate the entire conference. Inspired by the <a href="https://www.teachingpython.fm/148">Teaching Python Podcast's open-space</a> format, I pitched a wild idea to Justin: what if we turned a corner of our Speaker Night dinner into a pop-up recording studio?</p>
+<p>He loved it. With a team of incredible volunteers, we set up a recording table right in the middle of a bustling buffet restaurant. Over the course of the evening, we interviewed 25 speakers—from first-timers to our keynotes—asking them the same candid questions: "How do you really use AI? And are you worried about being replaced?"</p>
+<p>The magic didn't stop there. In a heroic, all-night effort, our volunteers edited the raw footage into a 30-minute highlight reel. We played it in every conference room during lunchtime the very next day, just hours before the panel. It was our way of starting the conversation before the panel even began, creating a shared context for the entire audience.</p>
+<p>But this experiment was also a data-gathering mission. To make sense of hours of interviews, I turned to AI itself, feeding the transcripts into NotebookLM to distill the key themes. The results were fascinating and confirmed my own journey:</p>
+<ul>
+<li>A clear majority (roughly 19 of 25) were not afraid of being replaced.</li>
+<li>They viewed AI as a powerful productivity booster.</li>
+<li>Their anxiety was inversely proportional to their usage—the more they used AI, the less they feared it.</li>
+</ul>
+<p>This data was my final confidence boost. It proved that our panel's proactive, optimistic message was exactly what the community was feeling.</p>
+<p>This whole process also revealed how breathtakingly fast the landscape is changing. In early 2025, "using AI" meant drafting emails. Today, engineers are deep into "vibe coding," treating AI as a genuine collaborator. It’s becoming our unlimited intern, which is precisely why we need events like PyCon to come together and figure out what it all means.</p>
+<h2>🚀 Step 5 – Orchestrating the Event: Final Logistics &amp; Surprise Moments</h2>
+<p>With the content and panelists locked in, my focus shifted to the final logistics. It’s easy to dismiss these as "minor details," but the when, where, and how of a panel can completely change its energy. Believe me, nothing was trivial.</p>
+<h3>The AI‑Themed Schedule</h3>
+<p>Our first decision was timing. The programme team strategically placed the panel on the afternoon of the first day. This wasn't just about keynote availability; it was about creating a narrative. Combined with the speaker night video at lunch and an AI-focused morning keynote, we effectively built an "AI Theme Day," immersing attendees in the topic from multiple angles before our discussion even began.</p>
+<h3>Seating Dynamics for Interactive Dialogue</h3>
+<p>While our amazing chairperson and venue team handled the physical setup of the sofas and stage, I obsessed over the seating chart. My goal was to be a conversation chemist. Instead of grouping people by background, I intentionally separated our two open-source experts and our two academically experienced panelists. I wanted to create a dynamic where they would engage across disciplines, hoping to spark some lively "chemical effects" and unexpected debates.</p>
+<h3>Embracing Happy Accidents</h3>
+<p>Of course, you can't plan for everything. We walked on stage to a last-minute surprise: only two microphones for five people. What could have been a disaster turned into a blessing in disguise. One of our wonderful keynote speakers volunteered to act as the official mic-passer. This small, spontaneous act of teamwork instantly broke the ice, creating a warm, collaborative atmosphere that no amount of planning could have ever achieved. It was a perfect reminder that sometimes, the unscripted moments are the best.</p>
+<p>The impact of those last‑minute choices was measurable.</p>
+<ul>
+<li>10 + minutes of live Q&amp;A – the longest interactive segment we’d run for this format.</li>
+<li>The panel finished 1 minute over schedule while still leaving a queue of unanswered questions.</li>
+<li>The sheer number of on‑spot queries proved the audience was genuinely invested in the topic, turning what began as a logistical hiccup into the talk’s most energising element.</li>
+</ul>
+<p>These concrete results not only validated the “AI Theme Day” narrative but also underscored that a single mic‑passer can become the catalyst for an engaging, on‑stage chemistry.</p>
+<h1>Conclusion: Was It Worth It?</h1>
+<p>So, after eight months of planning, research, and wrestling with my own AI anxiety—was it all worth it?</p>
+<p>The answer is a resounding yes. This journey did more than just teach me how to moderate a panel. After nine years of giving talks, I’d forgotten the thrill of a new challenge. This experience rekindled a passion for contributing in a different way. It wasn't a perfect performance, and I have so much more to learn, but it left me hungry to step onto that stage again and do it even better.</p>
+<p>More importantly, it solidified my perspective on why we all gather for conferences in the first place. I started this process with the same fear about AI that many in our industry share, and I felt a deep responsibility to help guide that conversation toward a more optimistic place.</p>
+<p>It brings me back to a point I made in a lightning talk in the Python Tokyo meetup earlier this year: in an age where AI can answer almost any question, the value of human connection becomes paramount. AI can give us information, but it can’t replicate the spark of a live debate or the energy of a community coming together to navigate the future.</p>
+<p><strong>Ready to host your own panel?</strong> If you’d like me to bring your ideas to life—or if you’re itching to try it yourself—comment below. I’d love to hear what topics excite you and how we can make it happen.</p>
+<h1>Timeline</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Month / Year</th><th>What Happened</th><th>Step(s) Involved</th></tr></thead><tbody><tr><td><strong>Feb 2025</strong></td><td><strong>🙋 Self‑nomination</strong> – Decided to moderate my first PyCon TW panel.</td><td>Step 0</td></tr><tr><td><strong>Feb 2025</strong></td><td><strong>🧠 Early topic brainstorm</strong> – Proposed the initial topic and roadmap.</td><td>Step 1</td></tr><tr><td><strong>Mar 2025</strong></td><td><strong>🗳️ Keynote candidate discussion</strong> – Mapped potential speakers to the theme.</td><td>Steps 1 &amp; 2</td></tr><tr><td><strong>Mar 2025</strong></td><td><strong>🧠 AI deep‑dive begins</strong> – Began my immersive AI prep.</td><td>Step 3</td></tr><tr><td><strong>Apr 2025</strong></td><td><strong>📤 Speaker outreach begins</strong> – Began to invite keynote candidates.</td><td>Step 2</td></tr><tr><td><strong>Apr 2025</strong></td><td><strong>✍️ Draft agenda</strong> – Created rough timeline and question outline.</td><td>Step 1</td></tr><tr><td><strong>Jun 2025</strong></td><td><strong>📩 Speaker outreach finished</strong> – Confirmed all keynote speakers.</td><td>Step 2</td></tr><tr><td><strong>Jun 2025</strong></td><td><strong>📤📩 Panelist outreach</strong> – Confirmed all keynote speakers in panel.</td><td>Step 2</td></tr><tr><td><strong>Jul 2025</strong></td><td><strong>🧠 EuroPython 2025</strong> – Sharpened my research and listening at the conference.</td><td>Step 3</td></tr><tr><td><strong>Jul 2025</strong></td><td><strong>✅ Topic finalization</strong> – Settled on the provocative “Coexisting with AI” angle.</td><td>Step 1</td></tr><tr><td><strong>Aug 2025</strong></td><td><strong>🧠 Speaker‑night recording brainstorm</strong> – Planned the pop‑up studio.</td><td>Step 4</td></tr><tr><td><strong>Aug 2025</strong></td><td><strong>✅ Agenda finalized</strong> – Locked final questions and time slots.</td><td>Step 1</td></tr><tr><td><strong>Aug 2025</strong></td><td><strong>🤯 Imposter syndrome resolved</strong> - Built confidence through prep</td><td>Steps 0 &amp; 3</td></tr><tr><td><strong>Aug 2025</strong></td><td><strong>🧠 Speaker‑night recording preparation</strong> – Set up sofas, microphones, and platforms</td><td>Step 4</td></tr><tr><td><strong>Aug 2025</strong></td><td><strong>✅ Conference schedule locked</strong> – Confirmed program dates &amp; times.</td><td>Step 5</td></tr><tr><td><strong>Sep 2025</strong></td><td><strong>💪 Stage arrangement</strong> – Confirmed physical set‑up of sofas, microphones, and platforms.</td><td>Step 5</td></tr><tr><td><strong>Sep 2025</strong></td><td><strong>🎤 Speaker‑night recording</strong> – Captured 25 live interviews.</td><td>Step 4</td></tr><tr><td><strong>Sep 2025</strong></td><td><strong>🎤 Panel discussion</strong> – Moderated the final 60‑minute session.</td><td>Step 5</td></tr></tbody></table></div><div class="giscus-container"><giscus-widget id="comments" repo="note35/about" repoid="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ=" category="General" categoryid="DIC_kwDOEZx1zM4CueN3" mapping="specific" term="about/blog/20250924-pycontw-panel-discussion" strict="0" reactionsenabled="1" emitmetadata="0" inputposition="bottom" theme="light" lang="en" loading="lazy" host="https://giscus.app"></giscus-widget></div></article></main><div class="text-center text-gray-500 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-700 pt-8 px-4"><p>© Kir 2026</p><p class="mt-2">This site is built with TypeScript, React, Tailwind CSS, and hosted on GitHub Pages</p><p class="mt-2">Made with ❤️ using <a href="https://cursor.sh/" target="_blank" rel="noopener noreferrer" class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline">Cursor</a> vibe coding</p></div></div></div>
+  
+
+</body></html>

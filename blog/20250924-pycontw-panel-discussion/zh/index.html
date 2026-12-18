@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-TW" data-rh="lang"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/about/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/about/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/about/favicon_io/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/about/favicon_io/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Turn on dark mode before the first paint, because pages are prerendered in light mode.
+      // Same rule as src/contexts/ThemeContext.tsx: the saved choice, else the system setting.
+      try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+    <title>我主持了人生第一場座談：PyCon TW 2025 幕後全紀錄</title>
+    <link rel="alternate" type="application/rss+xml" title="Kir Chou's Blog" href="https://note35.github.io/about/blog/rss.xml">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y210YQ598Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Y210YQ598Z');
+    </script>
+    <script type="module" crossorigin="" src="/about/assets/index-D4vmCyc4.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/about/assets/index-DkOA1Vix.css">
+  <link rel="alternate" hreflang="en" href="https://note35.github.io/about/blog/20250924-pycontw-panel-discussion/" data-rh="true"><link rel="alternate" hreflang="zh-TW" href="https://note35.github.io/about/blog/20250924-pycontw-panel-discussion/zh/" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://note35.github.io/about/blog/20250924-pycontw-panel-discussion/" data-rh="true"><meta name="description" content="台上 60 分鐘，台下 12 個月的籌備。一起來看看我第一次在 PyCon TW 2025 主舞台主持座談，背後的策略、研究與執行細節。" data-rh="true"><meta property="og:title" content="我主持了人生第一場座談：PyCon TW 2025 幕後全紀錄" data-rh="true"><meta property="og:description" content="台上 60 分鐘，台下 12 個月的籌備。一起來看看我第一次在 PyCon TW 2025 主舞台主持座談，背後的策略、研究與執行細節。" data-rh="true"></head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors"><nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 transition-colors"><div class="container mx-auto px-4 max-w-6xl"><div class="flex justify-between h-16"><div class="flex items-center"><a class="text-xl font-bold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors" href="/about">Kir Chou</a></div><div class="hidden md:flex items-center space-x-8"><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about">About</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/resume">Resume</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/talks">Talks</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/toys">Toys</a><a aria-current="page" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-primary-600 bg-primary-50 dark:bg-primary-900 dark:text-primary-400" href="/about/blog">Blog</a><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button></div><div class="md:hidden flex items-center space-x-2"><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button type="button" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 p-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu "><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></div></nav><main class="container mx-auto px-4 py-8 max-w-6xl"><article class="max-w-4xl mx-auto"><a class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 transition-colors" href="/about/blog"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left "><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>回到部落格</a><header class="mb-8"><h1 class="text-4xl font-bold text-gray-900 dark:text-gray-200 mb-4">我主持了人生第一場座談：PyCon TW 2025 幕後全紀錄</h1><div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-6"><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user "><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Kir Chou</span></div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar "><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg><span>2025年9月24日</span></div><span>約 12 分鐘</span><a lang="en" class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors" href="/about/blog/20250924-pycontw-panel-discussion"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages "><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>English</a></div><div class="flex flex-wrap gap-2"><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>ai</span><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>pycon</span></div></header><div class="markdown-content"><blockquote>
+<p>AI-translated</p>
+</blockquote>
+<p>你有沒有想過，一場座談是怎麼從一個模糊的點子，一路走上主舞台的？就讓我帶你一窺幕後，分享我在 PyCon TW 2025 擔任主持人的經驗——這是一段歷時八個月的旅程。</p>
+<p>座談看似簡單，其實很難。辦得好，它會是整場研討會的亮點；辦得不好，只會讓人坐立難安，白白浪費所有人的時間。這或許就是為什麼已經舉辦超過 10 年的 PyCon TW，過去只在 2023 年辦過<a href="https://www.youtube.com/watch?v=HDwnfhYl5Fg">一場中文座談</a>。</p>
+<p>那麼，座談到底難在哪裡？在這篇文章中，我會分享完整的教戰手冊：包括我的策略、意想不到的關卡，以及在這段長達 8 個月的座談主持冒險中，得來不易的心得。</p>
+<h1>一個揮之不去的念頭</h1>
+<p>我想在 PyCon TW 推動座談，其實早在兩年前就開始了。2023 年，受到 PyCon APAC 2021 那些精彩線上座談的啟發，我在議程組內大力推廣這個想法，不斷問大家：「為什麼 PyCon TW 不辦座談？」</p>
+<p>但當我有機會親自主持那第一場座談時，我卻婉拒了。冒牌者症候群來勢洶洶：要主持我們史上第一場座談，主題還是我並不專精的 LLM，光想就讓我望而卻步。幸好我們的大會創辦人 YYC 挺身而出，漂亮地主持了那場具里程碑意義的座談。</p>
+<p>儘管如此，這個念頭始終沒有離開我。參加 PyCon US 2023 和 EuroPython 2024 時，我一次又一次看到座談在社群中佔有多麼核心的地位。從 2017 年起，我已經在 PyCon TW 講過八場演講，我知道自己準備好迎接新挑戰了。是時候別再只是喊著要辦座談，而是親自站上主持台了。</p>
+<h1>擬定路線圖</h1>
+<p>這個決定是在雪坡上做出的。當時我和 PyCon TW 2025 議程組長 Justin 一起在野雪區暢快滑雪，一時衝動就報名當了這場座談的主持人。下一秒，我的腦中就開始盤點眼前堆積如山的工作。歸納起來，就是幾個核心問題，而它們將在接下來的幾個月裡為我指引方向。</p>
+<ul>
+<li><strong>主持人到底在做什麼</strong>？不只是連珠炮似地拋出問題，主持人還要形塑對話、掌控節奏，並把觀眾拉進討論之中。</li>
+<li><strong>什麼主題能讓人真心投入整整一小時</strong>？主題必須夠吸引人，才能從頭到尾抓住觀眾的注意力。</li>
+<li><strong>該找誰來讓這個主題活起來</strong>？挑選對的與談人只是第一步；我還得設計一套會前討論計畫，讓台上的對話渾然一體，而不像一連串互不相干的 Q&amp;A 片段。</li>
+<li><strong>各項執行細節該如何統籌</strong>？從在會前的講者之夜舉辦一場實驗性的錄影，到協調最終的時程與舞台配置，每個細節都必須像一台調校精準的樂器般環環相扣。</li>
+</ul>
+<p>帶著這些問題，從構想到執行的道路就清晰多了。</p>
+<h2>🧭 步驟 0：主持人的教戰手冊</h2>
+<p>說來好笑，我參加過幾十場座談，卻發現自己從來沒有真正觀察過主持人。我的注意力就跟其他人一樣，總是放在與談人和他們的回答上。我很快就體會到，優秀的主持人就像優秀的電影剪接師：他們的功夫是隱形的，卻形塑了整個體驗。</p>
+<p>這個角色遠遠不只是開場致詞和最後道謝而已。我把主持人的核心職責拆解成四大面向：</p>
+<ul>
+<li><strong>設計對話架構</strong>：不要只是丟出問題，而是要依主題把問題分段組織起來。我的任務是透過流暢的轉場和有洞見的追問，引導討論從一個重點走向下一個重點。</li>
+<li><strong>掌控時間</strong>：這點毫無妥協空間。我算了一下「座談數學」，發現一場 60 分鐘的座談，大概只容得下五個主要問題。一個需要所有與談人回答的複雜問題，很容易就花掉 7 到 10 分鐘；只問一個人的簡短問題，也要 3 到 5 分鐘。</li>
+<li><strong>平衡發言</strong>：確保每位與談人都有發光的機會，問題也要平均分配。不能讓任何人主導整場對話，也不能讓任何人被冷落。</li>
+<li><strong>扮演好東道主</strong>：說到底，主持人的工作就是在台上營造友善又有活力的氛圍，讓與談人和觀眾都感到自在。</li>
+</ul>
+<p>為了學會如何實踐這些原則，我分析了幾位主持高手，整理出一份屬於自己的學習指南。</p>
+<h3>學習指南：一窺資深主持人的思維</h3>
+<ul>
+<li><strong>引導對話的大師課：<a href="https://www.nobelprize.org/events/nobel-prize-dialogue/tokyo-2025/panellists/adam-smith-2-3-2-3/">Adam Smith</a>（<a href="https://www.nobelprize.org/the-impact-of-ai/">Nobel Prize Dialogue Tokyo 2025</a>）</strong>：我參加這個活動已經好幾年了，很清楚 Adam 就是最值得觀摩的對象。他的座談請來的都是諾貝爾獎得主——名副其實是各自領域最聰明的一群人。<strong>我的心得</strong>：他從不假裝自己是專家，而是擅長把複雜的主題變得平易近人，並引導這些頂尖的頭腦進行一場連貫的對話。這正是我想效法的風格。</li>
+<li><strong>由專家主導的深度探討：<a href="https://www.youtube.com/watch?v=0j8euKVjirg">The CPython Panel (EuroPython 2025)</a></strong>：這場座談由 CPython 核心開發者 Pablo 和 Łukasz 主持，是主持人本身也是領域專家時的絕佳示範。<strong>我的心得</strong>：他們運用深厚的專業知識，提出犀利又有洞見的追問。這讓我學到，如何在特定主題上發揮自己的專業，同時又不會喧賓奪主。</li>
+<li><strong>架構的藍圖：<a href="https://www.youtube.com/watch?v=Sf2AqQ5a38Y">The Closing Panel (EuroPython 2025)</a></strong>：這場由大會籌辦團隊擔任主持，與談人是一群背景多元、在社群中舉足輕重的成員。<strong>我的心得</strong>：他們的流程安排清楚明瞭，示範了如何建立一條紮實的敘事弧線，帶著討論從頭走到尾，這也成了我規劃自己座談架構時的藍圖。</li>
+</ul>
+<h2>🎯 步驟 1：激發好奇心——挑選能牢牢抓住觀眾的主題</h2>
+<p>最初的火花來自我和 Justin 的一次聊天。我們都對 AI 為軟體工程師帶來的實際影響深感興趣。大約在大會前八個月，新聞標題紛紛報導<a href="https://www.reddit.com/r/hackernews/comments/1iuk0vp/software_engineering_job_openings_hit_fiveyear_low/">工程師職缺數量跌至歷史新低</a>，讓我們的好奇心變得更加強烈。這個問題不再只是紙上談兵，而是迫在眉睫，而且和我們的社群息息相關。</p>
+<p>一開始，我選定了一個很廣泛的主題：「AI 的影響」。這感覺是個聰明又有策略的選擇：話題夠熱門，保證能吸引觀眾；範圍夠廣，也很容易找到與談人。我心想，只要邀請各領域的專家，再依照他們的背景量身打造問題就行了。但我在 EuroPython 的一個關鍵觀察，讓我徹底重新思考。我注意到在公開場合，講者們都不太願意正面回應那個最核心的恐懼：「AI 會取代人類嗎？」對話似乎總是繞著這個問題打轉。</p>
+<p>就在那一刻，我豁然開朗。泛泛而談的「AI 影響」討論是不夠的。我們必須正面迎戰潛藏其中的緊張關係，但要用有建設性的方式，而不是一味地危言聳聽。於是我以一個更尖銳、更能引發思辨的問題，為整場座談重新定調：<strong>「Coexisting with AI: Will Experts Adapt or Lead?」</strong>。</p>
+<p>這個新標題完美做到了三件事：它正視了挑戰（「Coexisting」）、提出了兩條可能的道路（「Adapt or Lead」），並把一個模糊的題目，轉化為一場聚焦又引人入勝的辯論。</p>
+<h2>🔗 步驟 2：打造夢幻陣容——找到能讓對話更精彩的與談人</h2>
+<p>吸引人的主題拍板定案後，下一個挑戰就是找到對的人來討論它。從一開始，我在組成與談陣容時，就有幾個絕不妥協的原則：</p>
+<ol>
+<li><strong>多元不可或缺</strong>：我需要不同性別、產業和背景的組合，才能確保對話內容豐富，而不是困在同溫層裡。</li>
+<li><strong>在地代表很重要</strong>：由於我們的主題演講講者多半來自海外，我知道我們需要一個有份量的聲音，來代表台灣在地充滿活力的技術社群。</li>
+<li><strong>保持務實</strong>：我們的首選是主題演講講者；備案則是從透過 CFP 獲選的眾多優秀講者中物色人選。</li>
+</ol>
+<p>這整個階段都是一場經過盤算的冒險。我們寄出主題演講邀請時，根本不知道誰會答應，更別說還要額外撥空參加座談。為了降低風險，我準備了一份口袋名單，萬一情況不妙，就能立刻聯絡這些候補人選。邀請寄出後，我們只能雙手合十，靜靜等待。</p>
+<p>接著，好消息陸續傳來。讓我大大鬆了一口氣的是，每一位確定出席的主題演講講者，都接受了我的座談邀請！我們擁有一個超強陣容，產業經驗與性別多元兼具。但當我看著名單時，卻發現了我一直擔心的缺口：包括我自己在內，所有人都在海外發展。</p>
+<p>這時 Justin 想到了一個絕妙的點子：他建議邀請 MediaTek 的 YC。身為半導體產業的在地專家，又發表過 AI 相關研究，他正是拼圖的最後一塊。</p>
+<h2>🧠 步驟 3：沉浸式準備——深入鑽研 AI</h2>
+<p>團隊集結完畢，接下來就該決定我們到底要聊些什麼了。</p>
+<h3>第一部分：從新手到領航員</h3>
+<p>主持人應該要是台上的專家，對吧？</p>
+<p>但在大會前八個月，我還稱不上是。<a href="https://note35.github.io/about/talks">我過去的演講經歷</a>都圍繞著 Apache Beam 與資料工程，從沒想過自己會成為主持 AI 對話的人。為了真誠地引導這場座談，我知道首要之務就是充實自己。我必須成為配得上這個主題的主持人。</p>
+<p>我擬定了一套全方位的沉浸計畫，涵蓋理論、社群氛圍與實際應用。</p>
+<h4>打好基礎（理論）</h4>
+<ul>
+<li>我修完了公司整套 AI 基礎課程，內容涵蓋 Transformer、強化學習、Fine-tuning 和 Prompt Engineering。</li>
+<li>我重新拾起之前擱置的幾門 AI 數學課，並把它們修完。</li>
+</ul>
+<h4>持續沉浸（社群）</h4>
+<ul>
+<li>收聽與觀看：每一週，我都會聽 1 到 2 集 Podcast，並看 3 到 5 支關於 AI 最新進展的 YouTube 影片。</li>
+<li>田野調查：在 EuroPython 2025，我的行程塞滿了 AI 相關的演講。</li>
+<li>真人溫度計：我不斷拿同樣的問題問遇到的每個人，從學生到退休人士都有：「你有在用 AI 嗎？怎麼用？你會擔心它取代你的工作嗎？」（如果你在歐洲曾被一個陌生的亞洲人問過這些問題，那八成就是我。）</li>
+</ul>
+<h4>實際應用（工具）</h4>
+<ul>
+<li>我把 Cursor、Vibe Code 等 AI 程式開發助手，整合進日常的開發流程。</li>
+<li>我把 AI 當成學習夥伴，從建議新的游泳技巧到生成晚餐食譜，什麼都問它。</li>
+</ul>
+<p>這番深入鑽研帶來了脫胎換骨的改變。我得到的不只是知識，還有更有層次的觀點。我原本對 AI 取代人類的悲觀看法，逐漸轉變為具體而樂觀的建議，告訴大家我們可以如何與它共存。我終於能說明 AGI 的定義、詳細解釋 Transformer 的侷限，而最重要的是，我感受到了主持所需要的自信。</p>
+<p>如果你也正為 AI 焦慮所苦，我的建議很簡單：一頭栽進去吧。主動、親自動手學習，就是對抗恐懼的最佳解藥。</p>
+<h3>第二部分：精心設計對話</h3>
+<p>這些研究不只是為了讓我自己更有自信，更是座談流程的基礎。我遵循一條黃金法則：<strong>只問那些唯有你的與談人才有資格回答的問題。</strong></p>
+<p>我們在大會前大約兩週、OpenAI 發表 GPT-5 後不久，敲定了流程並寄給與談人。由於我們的與談人包括一位 CPython 核心開發者、一位開源專家、一位運動科學家，以及一位業界研究員（YC），問題必須精準地量身打造。</p>
+<p>這代表我必須有策略地略過那些泛泛的哲學辯論。舉例來說，我刪掉了「LLM 只是在搜尋，還是真的在思考？」這個問題，因為台上沒有基礎模型的研究人員。問了只會淪為臆測，而無法帶來真知灼見。</p>
+<p>取而代之的是，每個問題都精準聚焦在他們各自的專業領域：</p>
+<ul>
+<li>AI 如何影響開發者的就業市場？</li>
+<li>學術研究中有哪些實際的 AI 突破？</li>
+<li>開源專案可以如何善用 AI 進行「vibe coding」？</li>
+<li>AI 在哪些地方真正推動了產品創新？</li>
+</ul>
+<p>這種精準鎖定的做法，正是一場有價值座談的關鍵。它尊重專家的時間，也確保觀眾離場時能帶走可信又有洞見的答案。</p>
+<h2>🌟 步驟 4（加碼）：講者之夜實驗——正式上場前先測試化學反應</h2>
+<p>我的目標不只是一場座談。我希望「Coexisting with AI」這個主題能貫穿整場大會。受到 <a href="https://www.teachingpython.fm/148">Teaching Python Podcast 的 open-space</a> 形式啟發，我向 Justin 提出了一個瘋狂的點子：如果我們把講者之夜晚宴的一角，變成一間快閃錄影棚呢？</p>
+<p>他超喜歡這個點子。在一群超棒的志工幫忙下，我們在熱鬧的吃到飽餐廳正中央架起一張錄影桌。那一晚，我們訪問了 25 位講者，從第一次上台的新手到主題演講講者都有，問他們同樣直白的問題：「你實際上都怎麼用 AI？你會擔心被取代嗎？」</p>
+<p>神奇的事還不只這樣。我們的志工英勇地熬了一整夜，把原始素材剪成一支 30 分鐘的精華影片。隔天午餐時間，也就是座談開始的幾個小時前，我們在每一間演講廳播放了這支影片。這是我們在座談正式開始前就先開啟對話的方式，為全場觀眾建立共同的脈絡。</p>
+<p>但這個實驗同時也是一次資料蒐集任務。為了消化長達數小時的訪談，我求助於 AI 本身，把逐字稿丟進 NotebookLM，萃取出關鍵主題。結果非常有意思，也印證了我自己的心路歷程：</p>
+<ul>
+<li>明顯多數（25 人中約 19 人）並不害怕被取代。</li>
+<li>他們把 AI 視為強大的生產力推進器。</li>
+<li>他們的焦慮程度與使用頻率成反比——越常用 AI，就越不怕它。</li>
+</ul>
+<p>這些數據給了我最後一劑強心針，證明我們座談積極、樂觀的訊息，正是社群真實的感受。</p>
+<p>整個過程也讓我看見，這個領域的變化快得令人屏息。2025 年初，「用 AI」指的還是幫忙寫 email 草稿；如今，工程師們已經全心投入「vibe coding」，把 AI 當成真正的協作夥伴。它正逐漸成為我們無限量供應的實習生，而這正是為什麼我們需要像 PyCon 這樣的活動，讓大家聚在一起，想清楚這一切到底意味著什麼。</p>
+<h2>🚀 步驟 5：統籌整場活動——最後的執行細節與驚喜時刻</h2>
+<p>內容和與談人都底定後，我的重心轉向最後的執行細節。這些事情很容易被當成「小細節」而忽略，但一場座談在何時、何地、以什麼方式進行，都可能徹底改變現場的能量。相信我，沒有一件事是小事。</p>
+<h3>AI 主題議程安排</h3>
+<p>我們的第一個決定是時段。議程組策略性地把座談安排在第一天下午。這不只是為了配合主題演講講者的檔期，更是為了營造一條敘事主線。搭配午餐時間播放的講者之夜影片，以及早上聚焦 AI 的主題演講，我們等於打造了一個「AI 主題日」，在座談開始之前，就讓與會者從多個角度沉浸在這個主題之中。</p>
+<h3>激發互動對話的座位安排</h3>
+<p>我們超棒的總召和場務組負責沙發與舞台的實體布置，而我則是對座位表反覆推敲。我的目標是當一位對話化學家。我沒有依照背景分組，而是刻意把兩位開源專家分開，也把兩位有學術經驗的與談人分開。我希望營造一種讓他們跨領域交流的互動，期待激盪出熱烈的「化學反應」和意想不到的辯論。</p>
+<h3>擁抱美麗的意外</h3>
+<p>當然，不可能每件事都在計畫之中。我們一走上台，就碰上一個臨時的驚喜：五個人只有兩支麥克風。原本可能是一場災難，最後卻因禍得福。我們一位很棒的主題演講講者主動請纓，擔任官方指定的麥克風傳遞員。這個即興的小小團隊合作瞬間破冰，營造出溫暖又互助的氛圍，這是再多規劃都無法達成的。這完美地提醒了我：有時候，沒有劇本的時刻才是最棒的。</p>
+<p>這些臨場決定帶來的成效，是實實在在可以衡量的。</p>
+<ul>
+<li>超過 10 分鐘的現場 Q&amp;A——這是我們在這種形式中進行過最長的互動環節。</li>
+<li>座談比預定時間晚了 1 分鐘結束，但仍有一長串問題來不及回答。</li>
+<li>現場提問的數量之多，證明觀眾真心投入這個主題，也讓原本只是場務上的小插曲，變成整場座談最有活力的亮點。</li>
+</ul>
+<p>這些具體的成果不僅驗證了「AI 主題日」的敘事，也凸顯出光是一位麥克風傳遞員，就能催化出台上引人入勝的化學反應。</p>
+<h1>結語：值得嗎？</h1>
+<p>所以，經過八個月的規劃、研究，以及和自己的 AI 焦慮搏鬥之後，這一切值得嗎？</p>
+<p>答案是：絕對值得。這趟旅程教會我的，遠遠不只是如何主持一場座談。演講了九年，我早已忘了面對新挑戰時的那份興奮，而這次經驗重新點燃了我以不同方式做出貢獻的熱情。這次的表現並不完美，我要學的東西還很多，但它讓我迫不及待想再次站上那個舞台，而且要做得更好。</p>
+<p>更重要的是，這次經驗讓我更清楚，我們當初為什麼要聚在一起參加研討會。一開始，我也和業界許多人一樣對 AI 心懷恐懼，而我深感有責任，幫忙把這場對話帶往更樂觀的方向。</p>
+<p>這讓我想起今年稍早，我在 Python Tokyo 聚會的閃電講中提到的一個觀點：在 AI 幾乎能回答任何問題的時代，人與人之間連結的價值變得至關重要。AI 能給我們資訊，卻無法複製現場辯論激盪出的火花，也無法複製一個社群齊聚一堂、共同探索未來的能量。</p>
+<p><strong>準備好主持你自己的座談了嗎</strong>？如果你希望我幫忙把你的點子化為現實，或是你也躍躍欲試、想親自挑戰，歡迎在下方留言。我很想知道哪些主題讓你感到興奮，以及我們可以怎麼讓它成真。</p>
+<h1>時間軸</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>年月</th><th>事件</th><th>相關步驟</th></tr></thead><tbody><tr><td><strong>2025 年 2 月</strong></td><td><strong>🙋 毛遂自薦</strong>：決定主持我在 PyCon TW 的第一場座談。</td><td>步驟 0</td></tr><tr><td><strong>2025 年 2 月</strong></td><td><strong>🧠 初期主題發想</strong>：提出最初的主題與路線圖。</td><td>步驟 1</td></tr><tr><td><strong>2025 年 3 月</strong></td><td><strong>🗳️ 討論主題演講人選</strong>：依主題盤點可能的講者。</td><td>步驟 1、2</td></tr><tr><td><strong>2025 年 3 月</strong></td><td><strong>🧠 開始深入鑽研 AI</strong>：展開沉浸式的 AI 準備。</td><td>步驟 3</td></tr><tr><td><strong>2025 年 4 月</strong></td><td><strong>📤 講者邀約啟動</strong>：開始邀請主題演講候選人。</td><td>步驟 2</td></tr><tr><td><strong>2025 年 4 月</strong></td><td><strong>✍️ 草擬流程</strong>：擬出粗略的時間表與問題大綱。</td><td>步驟 1</td></tr><tr><td><strong>2025 年 6 月</strong></td><td><strong>📩 講者邀約完成</strong>：確認所有主題演講講者。</td><td>步驟 2</td></tr><tr><td><strong>2025 年 6 月</strong></td><td><strong>📤📩 與談人邀約</strong>：確認所有主題演講講者都會參與座談。</td><td>步驟 2</td></tr><tr><td><strong>2025 年 7 月</strong></td><td><strong>🧠 EuroPython 2025</strong>：在研討會上精進研究，也更用心傾聽。</td><td>步驟 3</td></tr><tr><td><strong>2025 年 7 月</strong></td><td><strong>✅ 主題定案</strong>：選定更能引發思辨的「Coexisting with AI」切角。</td><td>步驟 1</td></tr><tr><td><strong>2025 年 8 月</strong></td><td><strong>🧠 講者之夜錄影發想</strong>：規劃快閃錄影棚。</td><td>步驟 4</td></tr><tr><td><strong>2025 年 8 月</strong></td><td><strong>✅ 流程定案</strong>：敲定最終的問題與時段。</td><td>步驟 1</td></tr><tr><td><strong>2025 年 8 月</strong></td><td><strong>🤯 克服冒牌者症候群</strong>：透過準備建立自信</td><td>步驟 0、3</td></tr><tr><td><strong>2025 年 8 月</strong></td><td><strong>🧠 講者之夜錄影準備</strong>：布置沙發、麥克風和平台</td><td>步驟 4</td></tr><tr><td><strong>2025 年 8 月</strong></td><td><strong>✅ 大會議程確定</strong>：確認議程的日期與時間。</td><td>步驟 5</td></tr><tr><td><strong>2025 年 9 月</strong></td><td><strong>💪 舞台配置</strong>：確認沙發、麥克風和平台的實體布置。</td><td>步驟 5</td></tr><tr><td><strong>2025 年 9 月</strong></td><td><strong>🎤 講者之夜錄影</strong>：錄下 25 段現場訪談。</td><td>步驟 4</td></tr><tr><td><strong>2025 年 9 月</strong></td><td><strong>🎤 正式座談</strong>：主持最終的 60 分鐘座談。</td><td>步驟 5</td></tr></tbody></table></div><div class="giscus-container"><giscus-widget id="comments" repo="note35/about" repoid="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ=" category="General" categoryid="DIC_kwDOEZx1zM4CueN3" mapping="specific" term="about/blog/20250924-pycontw-panel-discussion" strict="0" reactionsenabled="1" emitmetadata="0" inputposition="bottom" theme="light" lang="zh-TW" loading="lazy" host="https://giscus.app"></giscus-widget></div></article></main><div class="text-center text-gray-500 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-700 pt-8 px-4"><p>© Kir 2026</p><p class="mt-2">This site is built with TypeScript, React, Tailwind CSS, and hosted on GitHub Pages</p><p class="mt-2">Made with ❤️ using <a href="https://cursor.sh/" target="_blank" rel="noopener noreferrer" class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline">Cursor</a> vibe coding</p></div></div></div>
+  
+
+</body></html>

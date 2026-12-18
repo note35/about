@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-TW" data-rh="lang"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/about/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/about/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/about/favicon_io/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/about/favicon_io/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Turn on dark mode before the first paint, because pages are prerendered in light mode.
+      // Same rule as src/contexts/ThemeContext.tsx: the saved choice, else the system setting.
+      try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+    <title>當 agent 成為 senior，責任會去哪裡？</title>
+    <link rel="alternate" type="application/rss+xml" title="Kir Chou's Blog" href="https://note35.github.io/about/blog/rss.xml">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y210YQ598Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Y210YQ598Z');
+    </script>
+    <script type="module" crossorigin="" src="/about/assets/index-D4vmCyc4.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/about/assets/index-DkOA1Vix.css">
+  <link rel="alternate" hreflang="en" href="https://note35.github.io/about/blog/20261218-agent-is-senior-2026/" data-rh="true"><link rel="alternate" hreflang="zh-TW" href="https://note35.github.io/about/blog/20261218-agent-is-senior-2026/zh/" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://note35.github.io/about/blog/20261218-agent-is-senior-2026/" data-rh="true"><meta name="description" content="2026 年底，agent 已經能做 senior 的工作。那出事的時候，誰負責？我的答案是：這個問題正在被悄悄改寫。" data-rh="true"><meta property="og:title" content="當 agent 成為 senior，責任會去哪裡？" data-rh="true"><meta property="og:description" content="2026 年底，agent 已經能做 senior 的工作。那出事的時候，誰負責？我的答案是：這個問題正在被悄悄改寫。" data-rh="true"></head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors"><nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 transition-colors"><div class="container mx-auto px-4 max-w-6xl"><div class="flex justify-between h-16"><div class="flex items-center"><a class="text-xl font-bold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors" href="/about">Kir Chou</a></div><div class="hidden md:flex items-center space-x-8"><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about">About</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/resume">Resume</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/talks">Talks</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/toys">Toys</a><a aria-current="page" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-primary-600 bg-primary-50 dark:bg-primary-900 dark:text-primary-400" href="/about/blog">Blog</a><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button></div><div class="md:hidden flex items-center space-x-2"><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button type="button" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 p-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu "><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></div></nav><main class="container mx-auto px-4 py-8 max-w-6xl"><article class="max-w-4xl mx-auto"><a class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 transition-colors" href="/about/blog"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left "><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>回到部落格</a><header class="mb-8"><h1 class="text-4xl font-bold text-gray-900 dark:text-gray-200 mb-4">當 agent 成為 senior，責任會去哪裡？</h1><div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-6"><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user "><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Kir Chou</span></div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar "><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg><span>2026年12月18日</span></div><span>約 6 分鐘</span><a lang="en" class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors" href="/about/blog/20261218-agent-is-senior-2026"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages "><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>English</a></div><div class="flex flex-wrap gap-2"><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>ai</span><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>prediction</span></div></header><div class="markdown-content"><p><em>只是一篇會被歷史留下的紀錄</em></p>
+<p>2026 年的線下活動，最熱的話題之一還是「未來的軟體工程？」，我記不清自己讀過多少這樣的預測，也想寫下一些每天看到的變化。</p>
+<p>這篇不是我以往的風格，沒有引用也沒有辯證，單純記下這段時間看到的工程流程變化。</p>
+<p>這篇文會分成三個部分：發生過什麼？現在正在發生什麼？未來會發生什麼？</p>
+<h1>發生過什麼？</h1>
+<p>2024 年有個預測接下來三年的 agent 的角色變化：</p>
+<ul>
+<li><strong>2024 下半年起，agent 是個 intern。</strong> intern 能夠針對一個「明確工程答案」的問題，在「有足夠前後文與協助」，找到「局部解決方法」。</li>
+<li><strong>2025 上半年起，agent 是個 return intern。</strong> return intern 能夠針對一個「明確工程答案」的問題，在「有足夠前後文」，找到「局部解決方法」。</li>
+<li><strong>2025 下半年起，agent 是個 junior engineer。</strong> junior engineer 能夠針對一個「明確工程答案」的問題，在「有前後文」，找到「完整解決方法」。</li>
+<li><strong>2026 上半年起，agent 是個 mid-level engineer。</strong> mid-level engineer 能夠針對一個「明確工程答案」的問題，在「沒有前後文」，找到「完整解決方法」。</li>
+<li><strong>2026 下半年起，agent 是個 senior-level engineer。</strong> senior-level engineer 能夠針對一個「沒有明確工程答案」的問題，在「沒有前後文」，找到「完整解決方法」。<em>每間公司對於 senior 定義不同，這是我的定義。</em></li>
+</ul>
+<p>回頭來看這些事情是否成真？我認為是的，而且還非常精準。</p>
+<p>可是那這些事情是怎麼發生的？</p>
+<ul>
+<li><strong>為什麼 2024 年時，agent 只是個 intern？</strong> 當時的 agent 並沒有足夠的前後文（模型多半還是透過海量的公開資料與局部的內部資料），也沒有足夠的工具可以用，只用於寫程式碼本身。也就是說 agent 當時只能根據「明確的工程問題」找到「局部解決方法」。</li>
+<li><strong>為什麼 2025 年時，agent 進化成 junior engineer？</strong> 這時模型已經是基於壓縮全局的公開資料與近乎全局的內部資料，他可以正確的解決任何程式碼級別問題，只要問題被拆解到夠小，描述夠精確。一個初階級別的「工程問題（通常極其明確）」的「完整解決方法」已經能夠被實踐出來。</li>
+<li><strong>為什麼 2026 年時，agent 進化成 senior engineer？</strong> 這時的模型寫程式能力沒有顯著變強，但拆解問題能力巨幅提升，並且 agent 的 harness 覆蓋度增廣，模型早已不是寫程式碼，已經能夠做到挖掘前後文達到「沒有前後文」不是問題。2026 年後半年 agent 能做可靠的端到端驗證，「沒有明確工程答案」也能夠被迭代驗證。</li>
+</ul>
+<h1>正在發生什麼？</h1>
+<p>多數軟體工程師都會同意，2026 年底，程式碼生成層級的問題已經完全不需要人的介入；大多數專案也已經導入程式碼的審核，但還在被信任的階段；軟體部署後的驗證正在被實驗性的外包給 agent。</p>
+<p>程式碼之外，軟體設計與背後的政治責任也正在被外包。多數 IC 已經開始使用 agent 對工程問題做系統設計與執行計劃。</p>
+<p>很多人提到的責任能力（Accountability）在公司系統性的變化也已經發生了。</p>
+<p>第一是<strong>招聘</strong>，因為履歷都趨近完美，不親自面試就無法區別受試者差異；在訊號過載與資源有限的情況下，組織更容易退回依賴既有機構權威（過去的學校、公司等）做篩選。</p>
+<p>第二是<strong>系統設計的審核流程</strong>，當 agent 能替各種方案補齊論述、甚至讓短視近利的設計看起來很完整時，審查難度會急升；一旦產出速度與系統跨度超出單一審核者的頻寬，不少組織的設計審查就容易流於形式。真正的瓶頸在於缺乏可驗證的長期約束與決策邊界。</p>
+<p>最後是<strong>系統維護的誘因正在消失</strong>，過去放煙火短視近利的情況正在被放大。許多公司的升遷考績系統本來就更偏重可見的新增量，而不是長期維護成本；當 agent 把「做出第一版」的門檻壓到極低，團隊自然會更傾向快速切下一個題目，維護帳單則被往後推。</p>
+<h1>未來會發生什麼？</h1>
+<p>2027 年，我認為 agent 甚至能是個 staff-level engineer，但可能還是有局限性。</p>
+<p>Staff-level engineer 是能夠針對一個「沒有明確產品答案」的問題，在「有前後文下」，提出「工程問題」。在黎曼猜想有重大突破的 2026 年底，以上這個敘述看起來已經可行。</p>
+<h2>局限性？</h2>
+<p>但 2026 年的 AI/agent 局限性是什麼？我認為是「時序概念」、「大局觀」跟「責任能力」。</p>
+<h3>時序概念</h3>
+<p>2026 年時，一個人對 agent 說自己系統內如何擴充時，agent 多半無法考慮其他系統在過去如何運作，改動未來會如何影響，他的可視範圍是現有程式碼，這會導致他可能設計出上線後才撞上向後不相容問題的設計，agent 受限於「你的解法在這個範圍內是合理的」。
+時序概念中期來看必然被解決，這問題僅是因為 agent 多是基於當前程式碼為基底，未來必然能找到有效率的方法延伸到更大的範圍。</p>
+<h3>大局觀</h3>
+<p>2026 年時，當一個人對 agent 說要在時間內完成某事（多半是順利拼升等或好考績），agent 會因為這類提示詞而協助強化走捷徑的合理性，在一個長遠來看不良的設計上做文章，做出看似合理的過渡工程。因為這時候 agent 已經被「拼升等好考績」的邊界給綁架忽略工程正確性，並且還會放大使用者相信他的做法是正確的。
+大局觀短期內難以被解決，因為這牽扯到人類政治的問題，但長遠來看還是會系統性的解決，模型必然能進化到以全局視角觀測，即使人類可以策略性的設計對自己最有利的邊界防禦，也無法抗衡系統性的全面取代，但我不認為這在 2027 年會發生。</p>
+<h3>責任能力</h3>
+<p>2026 年責任能力仍是很多人為人類無法取代抗辯的最佳理由。我認為這是技術可以解決的問題，很多人說的 agent 沒辦法「負責」雖然在當前是正確的敘述，但負責邊界正在被持續的重新定義。
+2026 年多數討論的 agent 的負責還是程式碼生成級別，回到更早的時候，「agent 生成代碼」剛開始發生時，「agent 生成代碼」不可信的質疑廣泛存在，這現在早已不是會被質疑的點。
+2026 年「agent 生成代碼並審查代碼」是正在發生的事，也受到廣泛的質疑。
+我認為不久的將來，「AI 生成代碼並審查代碼」將不受到質疑，並且「AI 能驗證結果」也會發生。
+但說到這裡我想你也懂我為什麼說「負責這件事情的邊界正在被重新定義。」</p>
+<blockquote>
+<p>「不論邊界上綱到哪裡，總是要有人負責吧？」</p>
+</blockquote>
+<p>我每次講到這裡，這是我最常聽到的下一句問題。可惜的是我認為事情還是會發展下去，因為問題一直都不是某個人的責任問題。</p>
+<blockquote>
+<p>今天的你為什麼會相信「貨幣」？</p>
+</blockquote>
+<p>去一個你不知道的國家時，首先你先相信「銀行」兌換給你的貨幣的價值，當地使用貨幣進行交易找錢拿到沒看過的紙幣時，你也相信對方給的貨幣的價值。有哪個人有責任能力負責讓你相信貨幣嗎？並沒有，那背後是一整個貨幣系統與背後的法律安全風險控制系統等等。</p>
+<h2>所以 2027 年會發生什麼？</h2>
+<p>agent 會更聰明，我估計他能夠有更好的資料來源，而更精確的判斷邊界。解決時序問題，有更好的大局觀，但現階段還是高度受制於人類下達的目標與限制。</p>
+<p>不過事情的責任邊界會持續被重新定義。我預測到 2030 年前人類的責任問題仍在，對應的人類角色還是會存在。但也會有更多角色被影響到；在短期防禦與 KPI 壓力下，容易冒出不少妥協性很強的過渡架構，看起來既不像舊體制，也還沒長成穩定的新常態。但是因為邊界持續被重新定義，最終這些都會變成不重要。我估計在 2030 後人類會逐步建立系統級別信任，<strong>軟體工程最終會跟貨幣一樣變成系統負責</strong>。</p>
+<h2>2027 成為軟體工程師？</h2>
+<p>這也是我常被問的問題，我的答案是「別只押注舊劇本」。單靠純寫程式與解決問題的傳統軟體工程師位置，在 agent 普及後正在被壓縮（我自己每天用也一樣有感）；長遠來看，這更像是一條把執行責任持續往系統與工具轉移的路。</p>
+<p>前面聽起來悲觀，但我認為軟體工程本身不會死透，而是被更便宜的下放到其他產業。</p>
+<blockquote>
+<p>以工業革命來比喻的話，與其現在去成為一個很厲害的「紡織工人」協助完善紡織機沒做好的部分讓自己退場，不如去成為一個很厲害的「紡織機導入者」。至於為什麼不成為製造紡織機的人（訓練模型本身）？就當前就業市場來看，這對多數人而言門檻與風險都更高。</p>
+</blockquote>
+<p>目前大廠最熱的「前線部署工程師 (FDE)」是我對還保有熱誠的新鮮人的發展建議，這類角色的職涯延展性通常比單純寫程式碼更長。FDE 加速了這場轉移：大廠（解決方案提供方）會需要更多這類角色，傳產與非科技產業（接收方）也會開出更多對應的軟體職缺。兩邊的分工位置不同，議價籌碼與稀缺性會重新洗牌。至少念電腦科學倒也不至於會失業，但核心硬核能力已經產生質變：從對事（開發系統解決問題）轉向對法人（導入並撐住解決方案）。</p></div><div class="giscus-container"><giscus-widget id="comments" repo="note35/about" repoid="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ=" category="General" categoryid="DIC_kwDOEZx1zM4CueN3" mapping="specific" term="about/blog/20261218-agent-is-senior-2026" strict="0" reactionsenabled="1" emitmetadata="0" inputposition="bottom" theme="light" lang="zh-TW" loading="lazy" host="https://giscus.app"></giscus-widget></div></article></main><div class="text-center text-gray-500 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-700 pt-8 px-4"><p>© Kir 2026</p><p class="mt-2">This site is built with TypeScript, React, Tailwind CSS, and hosted on GitHub Pages</p><p class="mt-2">Made with ❤️ using <a href="https://cursor.sh/" target="_blank" rel="noopener noreferrer" class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline">Cursor</a> vibe coding</p></div></div></div>
+  
+
+</body></html>

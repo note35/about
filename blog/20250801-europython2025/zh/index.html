@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-TW" data-rh="lang"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/about/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/about/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/about/favicon_io/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/about/favicon_io/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Turn on dark mode before the first paint, because pages are prerendered in light mode.
+      // Same rule as src/contexts/ThemeContext.tsx: the saved choice, else the system setting.
+      try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+    <title>Python 開發者到底怎麼看 AI？EuroPython 2025 觀察報告</title>
+    <link rel="alternate" type="application/rss+xml" title="Kir Chou's Blog" href="https://note35.github.io/about/blog/rss.xml">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-Y210YQ598Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Y210YQ598Z');
+    </script>
+    <script type="module" crossorigin="" src="/about/assets/index-D4vmCyc4.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/about/assets/index-DkOA1Vix.css">
+  <link rel="alternate" hreflang="en" href="https://note35.github.io/about/blog/20250801-europython2025/" data-rh="true"><link rel="alternate" hreflang="zh-TW" href="https://note35.github.io/about/blog/20250801-europython2025/zh/" data-rh="true"><link rel="alternate" hreflang="x-default" href="https://note35.github.io/about/blog/20250801-europython2025/" data-rh="true"><meta name="description" content="Python 正在成為以 AI 為優先的生態系嗎？這篇整理了我在 EuroPython 2025 的重點心得，涵蓋正在形塑我們未來的工具、趨勢與開發者心聲。" data-rh="true"><meta property="og:title" content="Python 開發者到底怎麼看 AI？EuroPython 2025 觀察報告" data-rh="true"><meta property="og:description" content="Python 正在成為以 AI 為優先的生態系嗎？這篇整理了我在 EuroPython 2025 的重點心得，涵蓋正在形塑我們未來的工具、趨勢與開發者心聲。" data-rh="true"></head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors"><nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 transition-colors"><div class="container mx-auto px-4 max-w-6xl"><div class="flex justify-between h-16"><div class="flex items-center"><a class="text-xl font-bold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors" href="/about">Kir Chou</a></div><div class="hidden md:flex items-center space-x-8"><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about">About</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/resume">Resume</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/talks">Talks</a><a class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800" href="/about/toys">Toys</a><a aria-current="page" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-primary-600 bg-primary-50 dark:bg-primary-900 dark:text-primary-400" href="/about/blog">Blog</a><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button></div><div class="md:hidden flex items-center space-x-2"><button class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon "><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button type="button" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 p-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu "><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></div></nav><main class="container mx-auto px-4 py-8 max-w-6xl"><article class="max-w-4xl mx-auto"><a class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 transition-colors" href="/about/blog"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left "><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>回到部落格</a><header class="mb-8"><h1 class="text-4xl font-bold text-gray-900 dark:text-gray-200 mb-4">Python 開發者到底怎麼看 AI？EuroPython 2025 觀察報告</h1><div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-6"><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user "><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Kir Chou</span></div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar "><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg><span>2025年8月1日</span></div><span>約 7 分鐘</span><a lang="en" class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-700 transition-colors" href="/about/blog/20250801-europython2025"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages "><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>English</a></div><div class="flex flex-wrap gap-2"><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>ai</span><span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag "><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"></path><path d="M7 7h.01"></path></svg>takeaways</span></div></header><div class="markdown-content"><blockquote>
+<p>AI-translated</p>
+</blockquote>
+<p>今年對我來說是個特別的轉變。過去參加 PyCon 時，我總是優先選擇與 Python 語言本身相關的議程。不過，有鑑於當前 LLM 掀起的熱潮，我決定讓自己完全沉浸在人工智慧的世界裡，把這次的 EuroPython 當成一場以 AI 為主題的活動來參加。</p>
+<h1>關於 EuroPython 2025</h1>
+<p>EuroPython 創立於 2002 年，是歷史最悠久的 Python 研討會。2025 年的大會吸引了約 1,500 名與會者，為期七天，其中包括兩天的教學課程與高峰會、三天的主議程演講，以及兩天的開發衝刺。值得一提的是，所有議程中約有 26% 直接被歸類在 AI、機器學習與資料領域，可見這些主題受到相當大的關注。</p>
+<h1>AI 相關議程心得</h1>
+<h2>教學課程：Accelerating Scientific Python: JAX, Numba, and Ray in Action</h2>
+<p>這堂教學課程以 k-近鄰搜尋為例，示範如何用 JAX 和 Numba 實作科學運算任務並比較兩者的效能，接著進一步探討如何將這些高效能函式庫與 Ray 整合，進行分散式執行。這堂課提供的是在特定情境下最佳化效能的實務指引，而不是一套可以直接下定論的比較框架。</p>
+<p>重點心得：1) <strong>用 AI 提升生產力</strong>：在 Colab 環境中使用 Gemini，對於在練習時快速解決複雜的程式難題非常有幫助，顯示出這類工具大幅提升開發者生產力的潛力。現場幾乎沒有人發問，許多聽眾還會分享自己的 prompt 結果來互相幫忙。2) <strong>最佳化需要的工程投入</strong>：儘管已經有強大的加速工具可用，要針對特定問題選出最佳方案（JAX 或 Numba）並不簡單，需要投入相當多的工程心力，才能了解各自的效能特性與取捨。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/accelerating-scientific-python-jax-numba-and-ray-in-action">演講</a>、<a href="https://github.com/coobas/europython-25">Github</a></p>
+<h2>演講：Accelerating privacy-enhancing data processing</h2>
+<p>這場演講展示了一套基礎架構，專門用來在符合隱私規範的前提下處理高度敏感的資料，例如醫院環境中的病歷。講者介紹的架構串連起科學家、工程師與臨床醫師，使用的工具包括 Jupyter（Colab）、Dagster（類似 Apache Airflow 的工作流程編排工具），以及 dltHub、dbt、DuckDB 等資料整合方案，並且經常會與類似 BigQuery 的服務整合。</p>
+<p><strong>重點心得</strong>：演講中討論的架構模式與工具，和我任職的公司內部管理與處理敏感資料的策略有不少相似之處，是很有價值的對照。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/accelerating-privacy-enhancing-data-processing">演講</a></p>
+<h2>演講：Fairlearn:practical approach to assessing and mitigating harm in AI systems</h2>
+<p>這場演講介紹了開源工具包 <a href="http://fairlearn.org">fairlearn.org</a>，專門用來評估並減輕 AI 系統中的偏見與危害。講者提供了實用的範例與參考資料，說明各種偏見問題，以及如何在 AI 開發流程中有效處理這些問題。</p>
+<p><strong>重點心得</strong>：雖然我任職的公司內部也有像 <a href="https://research.google/blog/fairness-indicators-scalable-infrastructure-for-fair-ml-systems/">Fairness Indicators for scalable fair ML systems</a> 這樣的計畫，但 Fairlearn 工具包針對 AI 公平性的實務做法，提供了互補的外部觀點。評估這類開源工具，能幫助我們了解社群的最佳實踐，並找出能強化我們內部公平性評估與緩解工作的潛在策略。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/fairlearn-practical-approach-to-assessing-and-mitigating-harm-in-ai-systems">演講</a>、<a href="https://pitch.com/v/short-fairlearn-intro-u25bfc">投影片</a></p>
+<h2>演講：Is Prompt Engineering Dead? How Auto-Optimization is Changing the Game</h2>
+<p>這場演講探討了從手動 prompt engineering 轉向自動化 prompt 最佳化框架的趨勢。講者們說明了 DSPy、TextGrad 和 AdalFlow 等工具如何運用訓練資料與進階技術，打造能自我改進的 LLM pipeline，進而簡化穩健 LLM 應用程式的開發。</p>
+<p><strong>重點心得</strong>：這場討論針對不斷演變的 LLM 開發生態，提供了寶貴的外部觀點，也呼應了許多公司以 agent 為核心的投入方向。了解更廣大的 AI 社群所面臨的挑戰與採用的工具，能為我們自己的 LLM 計畫在解決問題的方法與有效的框架上，帶來關鍵的啟發。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/is-prompt-engineering-dead-how-auto-optimization-is-changing-the-game/">演講</a>、<a href="">投影片</a></p>
+<h2>演講：EU AI Act: Unveiling Lesser-Known Aspects and Implementation Entities</h2>
+<p>這場演講詳細介紹了 EU AI Act，涵蓋其基本原則、被禁止與高風險 AI 系統的類別，以及主要的例外條款。講者也說明了負責執行這項法案的機構，讓人對整個監管框架有更清楚的認識。</p>
+<p><strong>重點心得</strong>：對於為歐盟市場開發功能的工程師來說，這些法規知識非常有價值。雖然大公司通常會由法務顧問負責最終的合規把關，但一個了解法規的工程團隊，可以從一開始就主動設計出符合法案要求的功能。這種具前瞻性的做法，對於降低合規風險、避免 AI 產品在部署時可能出現的延誤至關重要。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/eu-ai-act-unveiling-lesser-known-aspects-and-implementation-entities">演講</a>、<a href="https://artificialintelligenceact.eu/">EU AI Act</a></p>
+<h2>演講：The Pydantic Stack for AI Apps</h2>
+<p>講者現場示範如何使用 Pydantic 生態系開發一個 AI 應用程式（部落格文章撰寫工具）。這場演講著重介紹 Pydantic 如何以迭代的方式將 LLM 的輸出結構化並加以驗證，而這正是打造可靠 AI 應用程式的關鍵。</p>
+<p><strong>重點心得</strong>：Pydantic 憑藉能有效除錯、確保 LLM 輸出可靠性的方法，正逐漸成為打造 AI 應用程式的業界領導者之一。它對結構化資料驗證的重視，再搭配效能監控工具，提供了一套強大且主動的方法，能預防錯誤並簡化 AI 產品的開發生命週期。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/the-pydantic-stack-for-ai-apps">演講</a>、<a href="https://ai.pydantic.dev/">指南</a></p>
+<h2>演講：Meet Marimo, the Next-Gen Notebook</h2>
+<p>這場演講介紹了 Marimo，一個新世代的 notebook 環境，目的是解決傳統 notebook（jupyter、colab）本身固有的問題，例如隱藏狀態與可重現性問題。Marimo 透過反應式執行模型做到這一點，確保程式狀態始終一致。這個平台也進一步強化了 notebook：內建的 UI 元件讓它更具互動性、以純 Python 檔案儲存讓它更容易維護，還能以網頁應用程式或可重複使用的模組形式分享，用途更加多元。</p>
+<p><strong>重點心得</strong>：Marimo 的願景代表 notebook 技術的一大躍進，尤其它背後還有與 Google 有淵源的投資人，以及一位前 Google Brain 創始成員參與其中。雖然 Colab 何時會出現類似的轉變還不明朗，但密切關注 Marimo 的發展及其反應式執行模型，對於在可重現、互動式的資料科學工具領域保持領先非常重要。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/meet-marimo-the-next-gen-notebook">演講</a>、<a href="https://github.com/marimo-team/marimo">Github</a></p>
+<h2>演講：Wisdom of the Cloud? Drifting through Community Notes</h2>
+<p>這場演講探討了 X 的 Community Notes，這是一套用來因應社群媒體上不實資訊與其他現實挑戰的系統。講者透過大量案例說明，這個解決方案雖然有效，卻也帶來了新的濫用管道。這凸顯出即使身處 AI 熱潮之中，human-in-the-loop 的人為監督依然不可或缺。</p>
+<p><strong>重點心得</strong>：對我們自己的產品開發來說，Community Notes 專案是很有價值的案例研究，特別是在考慮以 LLM 為基礎的解決方案時。它點出了自動化系統與人為參與之間複雜的取捨，也提供了重要的借鏡：如何打造穩健、能抵禦濫用的產品，在有效運用 AI 的同時維持品質與倫理標準。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/wisdom-of-the-cloud-drifting-through-community-notes">演講</a>、<a href="https://github.com/twitter/communitynotes">Github</a></p>
+<h2>我的演講：Beyond the Code: Manipulating Bytecode and Building Community</h2>
+<p>在這場演講中，我分享了關於 Pytype 的一些觀察。Pytype 是一個基於 bytecode 的型別檢查器，在 Google 內部廣泛用於與 AI 相關的 Python 專案。演講中也提到社群的共識：相較於基於 AST 的替代方案，維護這類工具的工程成本越來越難以為繼。之所以會有這樣的看法，是因為型別註釋的採用率持續上升，專注於涵蓋無型別程式碼的工具也就越來越不被需要。</p>
+<p><strong>重點心得</strong>：社群認為基於 bytecode 的型別檢查器維護成本高、實用性日漸下降，這樣的看法直接印證了 Google 在 Python 型別檢查上的策略方向。</p>
+<p>參考資料：<a href="https://ep2025.europython.eu/session/beyond-the-code-manipulating-bytecode-and-building-community">演講</a>、<a href="https://speakerdeck.com/note35/beyond-the-code-manipulating-bytecode-and-building-community">投影片</a></p>
+<h1>討論心得</h1>
+<h2>座談</h2>
+<p>這場座談針對如何在 AI 浪潮下迎接軟體開發的未來，提供了幾個重要觀點：</p>
+<ul>
+<li><strong>自動化</strong>：與談人強烈主張增加使用自動產生的 pull request，以提升效率並簡化工作流程。</li>
+<li><strong>適應力</strong>：工程師與領導者越來越需要適應非傳統的溝通方式，例如回應來自「vibe coder」的非典型問題。</li>
+<li><strong>以人為核心的角色</strong>：多數與談人都認為，那些需要人類參與、需要創意解決問題的關鍵角色依然穩固，不太擔心會被 AI 全面取代。</li>
+<li><strong>專業成長</strong>：座談中強調了持續學習的重要性，每個人都需要培養並維持與自身職位相關的專業能力。</li>
+<li><strong>倫理意識</strong>：開發與部署 AI 解決方案時，必須具備強烈的倫理意識，才能確保帶來負責任且有益的結果。</li>
+</ul>
+<h2>私下交流</h2>
+<p>我私下和許多與會者聊過，從中得到幾個關於 AI（特別是 LLM）對科技業現在與未來影響的重要觀察：</p>
+<ul>
+<li><strong>採用 AI</strong>：100% 的人都曾在工作中嘗試使用 AI，也對導入 AI 抱持開放態度。對 AI 侷限的看法：在參與討論的人當中，超過 80% 認為 AI 還不夠「聰明」，在他們有生之年也不會超越他們自身的智慧。他們提出了幾個 LLM 目前還不適合用在工作上的原因，包括：</li>
+<li><strong>封閉的工作環境</strong>：網路存取受限、硬體老舊。專有資料：他們的商業模式建立在高度私密的資料之上。</li>
+<li><strong>解決方案尚不成熟</strong>：缺乏成熟的開源解決方案，或是必須依賴閉源的驗證工具。</li>
+<li><strong>對 AI 的擔憂</strong>：約 20% 的人對 AI 的影響表示擔憂，但認為 AI 目前的侷限提供了一定的緩衝。其他觀點還包括 LLM 的發展並不如預期，也有人覺得目前的「熱潮」只不過是另一次重大的技術突破（就像網際網路或手機）。他們的結論是，雖然 AI 會持續進化，但能跟上腳步的人並不會被取代。</li>
+<li><strong>對初階工程師的影響</strong>：大家一致認為，目前初階開發者的就業市場正受到衝擊。不過，也有一種觀點認為，未來會出現一個「甜蜜點」，屆時或許會迎來新一波入門級職缺的招募潮。</li>
+<li><strong>贊助商趨勢</strong>：一個值得注意的觀察是，大多數贊助商都把重點放在介紹自家的解決方案，而不是招募人才。此外，在贊助商攤位上也明顯看不太到「AI 整合」的元素。</li>
+</ul>
+<h1>結語</h1>
+<p>我將主持 <a href="https://tw.pycon.org/2025/en-us/conference/panel-discussion">PyCon Taiwan 2025 的座談</a>，主題是「Coexisting with AI: Will Experts Adapt or Lead?」。很期待能從專家們身上學到更多洞見。</p></div><div class="giscus-container"><giscus-widget id="comments" repo="note35/about" repoid="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ=" category="General" categoryid="DIC_kwDOEZx1zM4CueN3" mapping="specific" term="about/blog/20250801-europython2025" strict="0" reactionsenabled="1" emitmetadata="0" inputposition="bottom" theme="light" lang="zh-TW" loading="lazy" host="https://giscus.app"></giscus-widget></div></article></main><div class="text-center text-gray-500 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-700 pt-8 px-4"><p>© Kir 2026</p><p class="mt-2">This site is built with TypeScript, React, Tailwind CSS, and hosted on GitHub Pages</p><p class="mt-2">Made with ❤️ using <a href="https://cursor.sh/" target="_blank" rel="noopener noreferrer" class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline">Cursor</a> vibe coding</p></div></div></div>
+  
+
+</body></html>
