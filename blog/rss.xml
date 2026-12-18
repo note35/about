@@ -5,8 +5,16 @@
     <link>https://note35.github.io/about/blog</link>
     <description>Thoughts, tutorials, and insights about Python, software engineering, and technology.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 02 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://note35.github.io/about/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>When Agents Become Senior Engineers, Where Does Accountability Go?</title>
+      <link>https://note35.github.io/about/blog/20261218-agent-is-senior-2026</link>
+      <guid isPermaLink="true">https://note35.github.io/about/blog/20261218-agent-is-senior-2026</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>By the end of 2026, agents can do a senior engineer&apos;s job. So when something goes wrong, who is accountable? My answer is: the question itself is quietly being rewritten.</description>
+      <category>prediction</category>
+    </item>
     <item>
       <title>AI Can Write the Code, But Can It Earn Trust? Contributing to Linux, Kubernetes, and CPython with Agentic Coding</title>
       <link>https://note35.github.io/about/blog/20260802-ai-slop-and-trust</link>
