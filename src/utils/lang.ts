@@ -19,7 +19,9 @@ export function pathFor(englishPath: string, lang: Lang): string {
   return lang === 'zh' ? `${englishPath.replace(/\/$/, '')}/zh` : englishPath
 }
 
-// Absolute URL of a router path, for hreflang links.
+// Absolute URL of a router path, for hreflang links. Uses the real site even while prerendering on localhost, and
+// a trailing slash because prerendered pages are <path>/index.html, which GitHub Pages serves at <path>/.
+const SITE_ORIGIN = import.meta.env.DEV ? window.location.origin : 'https://note35.github.io'
 export function absoluteUrl(path: string): string {
-  return `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`
+  return `${SITE_ORIGIN}${import.meta.env.BASE_URL.replace(/\/$/, '')}${path.replace(/\/?$/, '/')}`
 }

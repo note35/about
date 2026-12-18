@@ -41,6 +41,7 @@ npm run dev
 ```bash
 npm run build
 ```
+This also prerenders every page into `dist/` (`scripts/prerender.ts`, with the headless Chrome that puppeteer downloads on `npm install`). Each URL then has real HTML, so GitHub Pages serves posts directly instead of through the `404.html` redirect, and link previews show each post's title and excerpt.
 
 4. Deploy to GitHub Pages:
 ```bash

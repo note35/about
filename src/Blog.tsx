@@ -6,8 +6,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeRaw from 'rehype-raw'
-import { useState, useEffect } from 'react'
-import { getAllBlogPosts, getBlogPostBySlug, hasChinese, BlogPost } from './utils/blogUtils'
+import { getAllBlogPosts, getBlogPostBySlug, hasChinese } from './utils/blogUtils'
 import { absoluteUrl, LANG_CODE, pathFor, useLang, type Lang } from './utils/lang'
 import { useTheme } from './contexts/ThemeContext'
 import Giscus from '@giscus/react';
@@ -38,58 +37,11 @@ export function Blog() {
   const { slug } = useParams()
   const lang = useLang()
   const { theme } = useTheme()
-  const [posts, setPosts] = useState<BlogPost[]>([])
-  const [currentPost, setCurrentPost] = useState<BlogPost | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  // Posts are bundled with the site, so they are available right away, without a loading state. This also lets
+  // the prerendered pages (scripts/prerender.ts) contain the post itself instead of a spinner.
+  const posts = getAllBlogPosts()
+  const currentPost = slug ? getBlogPostBySlug(slug, lang) : null
 
-  useEffect(() => {
-    async function loadPosts() {
-      try {
-        setLoading(true)
-        const allPosts = await getAllBlogPosts()
-        setPosts(allPosts)
-        
-        if (slug) {
-          const post = await getBlogPostBySlug(slug, lang)
-          setCurrentPost(post)
-        }
-      } catch (err) {
-        setError('Failed to load blog posts')
-        console.error('Error loading posts:', err)
-      } finally {
-        setLoading(false)
-      }
-    }
-    
-    loadPosts()
-  }, [slug, lang])
-
-  if (loading) {
-    return (
-      <div className="text-center py-12">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-600 mx-auto"></div>
-        <p className="mt-4 text-gray-600">Loading...</p>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="text-center py-12">
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">Error</h1>
-        <p className="text-gray-600 mb-6">{error}</p>
-        <Link 
-          to="/blog" 
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
-        >
-          <ArrowLeft size={16} />
-          Back to Blog
-        </Link>
-      </div>
-    )
-  }
-  
   if (slug) {
     if (!currentPost) {
       // A Chinese URL for a post without a Chinese version: show the English post.
@@ -184,8 +136,8 @@ export function Blog() {
         </div>
         <div className="giscus-container">
           {/*
-            The Chinese version shares the English post's comments: giscus names a discussion after the page path
-            (about/blog/<slug>), so the Chinese page asks for the English path's discussion.
+            Both language versions share one discussion, named after the English post's path (about/blog/<slug>).
+            The term is set explicitly, so the trailing slash of a prerendered page's URL doesn't start a new one.
           */}
           <Giscus
             key={lang}
@@ -193,8 +145,8 @@ export function Blog() {
             repoId="MDEwOlJlcG9zaXRvcnkyOTU0NjY0NDQ="
             category="General"
             categoryId="DIC_kwDOEZx1zM4CueN3"
-            mapping={lang === 'zh' ? 'specific' : 'pathname'}
-            term={lang === 'zh' ? `${import.meta.env.BASE_URL}blog/${slug}`.slice(1) : undefined}
+            mapping="specific"
+            term={`${import.meta.env.BASE_URL}blog/${slug}`.slice(1)}
             
             // Optional props
             id="comments"

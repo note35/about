@@ -12,21 +12,23 @@ export interface BlogPost {
   readMinutes: number;
 }
 
+// The posts are generated into the bundle at build time (scripts/build-blog.ts), so these are synchronous.
+
+// English posts, newest first.
+const sortedPosts = [...allPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
 // Chinese versions (blog/<slug>.zh.md) by slug.
 const zhBySlug = new Map(zhPosts.map((post) => [post.slug, post]))
 
-// Get all markdown files (the English posts).
-export async function getAllBlogPosts(): Promise<BlogPost[]> {
-  // Sort posts by date in descending order (newest first)
-  return allPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+export function getAllBlogPosts(): BlogPost[] {
+  return sortedPosts
 }
 
-export async function getBlogPostBySlug(slug: string, lang: Lang = 'en'): Promise<BlogPost | null> {
+export function getBlogPostBySlug(slug: string, lang: Lang = 'en'): BlogPost | null {
   if (lang === 'zh') {
     return zhBySlug.get(slug) ?? null
   }
-  const posts = await getAllBlogPosts();
-  return posts.find(post => post.slug === slug) || null;
+  return sortedPosts.find((post) => post.slug === slug) ?? null
 }
 
 // Whether a post has a Chinese version.
