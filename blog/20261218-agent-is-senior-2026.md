@@ -4,7 +4,7 @@ title: When Agents Become Senior Engineers, Where Does Accountability Go?
 excerpt: By the end of 2026, agents can do a senior engineer's job. So when something goes wrong, who is accountable? My answer is: the question itself is quietly being rewritten.
 date: 2026-12-18
 author: Kir Chou
-tags: [prediction]
+tags: [ai, prediction]
 ---
 
 > AI-translated
