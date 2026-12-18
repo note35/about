@@ -9,6 +9,7 @@ import rehypeRaw from 'rehype-raw'
 import { useState, useEffect } from 'react'
 import { getAllBlogPosts, getBlogPostBySlug, hasChinese, BlogPost } from './utils/blogUtils'
 import { absoluteUrl, LANG_CODE, pathFor, useLang, type Lang } from './utils/lang'
+import { useTheme } from './contexts/ThemeContext'
 import Giscus from '@giscus/react';
 import 'highlight.js/styles/github.css'
 
@@ -36,6 +37,7 @@ const POST_TEXT: Record<Lang, {
 export function Blog() {
   const { slug } = useParams()
   const lang = useLang()
+  const { theme } = useTheme()
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [currentPost, setCurrentPost] = useState<BlogPost | null>(null)
   const [loading, setLoading] = useState(true)
@@ -200,7 +202,8 @@ export function Blog() {
             reactionsEnabled="1"
             emitMetadata="0"
             inputPosition="bottom"
-            theme="preferred_color_scheme"
+            // Follow the site's light/dark switch rather than the OS setting, so the text stays readable.
+            theme={theme}
             lang={LANG_CODE[lang]}
             loading="lazy"
           />
