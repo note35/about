@@ -57,13 +57,13 @@ const RSS_MAX_ITEMS = 20;
 
 console.log('🚀 Starting post conversion script...');
 
-// Helper function to calculate reading time in minutes: about 200 words per minute, and 400 characters per
-// minute for Chinese (and Japanese) text.
+// Helper function to calculate reading time in minutes, at Medium's reading speeds: 265 words per minute, and
+// 500 characters per minute for Chinese (and Japanese) text. Markdown symbols and punctuation don't count as words.
 const CJK = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g;
 function calculateReadMinutes(content: string): number {
   const cjkChars = (content.match(CJK) ?? []).length;
-  const words = content.replace(CJK, ' ').split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(cjkChars / 400 + words / 200));
+  const words = content.replace(CJK, ' ').split(/\s+/).filter((word) => /[A-Za-z0-9]/.test(word)).length;
+  return Math.max(1, Math.ceil(cjkChars / 500 + words / 265));
 }
 
 // Escape special characters for XML.
